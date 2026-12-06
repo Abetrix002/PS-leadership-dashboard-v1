@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leadership dashboard · Super Stars</title>
+<style>
+@font-face{font-family:"Space Grotesk";src:url(fonts/SpaceGrotesk-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Noto Sans Arabic";src:url(fonts/NotoSansArabic-arabic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+:root{
+  --ink:#252525; --ink-2:#5a5353; --wine:#881023; --wine-dark:#2b080d; --gold:#e6b103; --gold-hover:#f0c21f;
+  --bg:#faf7f7; --line:#e3dcd6; --line-2:#eadfdf; --sand:#f6eeee;
+  --ok:#0b6b3a; --ok-t:#e1f3e8; --warn:#7a5600; --warn-t:#fcefc7; --bad:#a7162b; --bad-t:#fde4e8; --info:#1a4fa0; --info-t:#e3edfb; --neu:#5a5353; --neu-t:#eee8e8;
+  --wine-t:#f6e3e7;
+  --f:"Space Grotesk","Noto Sans Arabic",system-ui,sans-serif;
+  --t-meta:14px; --t-body:16px; --t-head:20px; --t-title:32px; --t-val:32px; --t-big:56px; --gap:20px; --pad:24px;
+}
+.tv{--t-meta:18px;--t-body:20px;--t-head:26px;--t-title:36px;--t-val:40px;--t-big:60px;--gap:16px;--pad:16px}
+.tv .kpi .note,.tv #refresh,.tv .prog .lab span:last-child,.tv .legend span:nth-child(n+4),.tv .kpi .top .tile{display:none}
+.tv .prog .lab{margin-top:4px}.tv .appbar-in{padding:6px 40px}.tv .title{padding:8px 0 8px}.tv .live,.tv .btn{min-height:48px}
+.tv .tile{width:40px;height:40px}.tv .kpi{padding:10px 16px;gap:4px}.tv .head{margin-top:0}.tv .legend{margin:6px 0 2px}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--f);font-size:var(--t-body);line-height:1.45;color:var(--ink);background:var(--bg)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1a5fd0;outline-offset:2px;border-radius:6px}
+.appbar :focus-visible{outline-color:#fff}
+bdi,.nm{unicode-bidi:isolate}
+.ar{font-family:"Noto Sans Arabic",var(--f)}
+.i{flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;font-size:14px}
+.tile{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.t-ok{background:var(--ok-t);color:var(--ok)}.t-warn{background:var(--warn-t);color:var(--warn)}.t-bad{background:var(--bad-t);color:var(--bad)}.t-na{background:var(--neu-t);color:var(--neu)}.t-wine{background:var(--wine-t);color:var(--wine)}.t-info{background:var(--info-t);color:var(--info)}.t-gold{background:var(--warn-t);color:var(--warn)}
+
+.appbar{background:var(--wine-dark);color:#fff;border-bottom:3px solid var(--gold)}
+.appbar-in{max-width:1320px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+.tv .appbar-in{max-width:none;padding:10px 40px}
+.appbar b{font-size:18px;font-weight:700}.tv .appbar b{font-size:26px}
+.logo{width:32px;height:36px}
+.appbar nav{margin-inline-start:auto;display:flex;gap:24px;align-items:center}
+.appbar nav a{color:#f1dede;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.appbar nav a[aria-current]{color:#fff;border-color:var(--gold)}
+.appbar .lang{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;border:1px solid #a98e92;border-radius:12px;color:#fff;text-decoration:none}
+.tv .appbar nav a:not(.lang){display:none}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px 96px}
+.tv .wrap{max-width:none;padding:0 40px 0}
+
+.title{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 0 16px}
+.title h1{font-size:var(--t-title);line-height:1.2;font-weight:700}
+.title p{color:var(--ink-2);margin-top:2px}
+.title .grow{flex:1;min-width:240px}
+.live{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--ok-t);color:var(--ok);font-weight:600;border:1px solid #b5dcc4}
+.dot{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600}
+.btn:hover{background:var(--sand)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1200}.btn.gold:hover{background:var(--gold-hover)}
+.btn.text{border:0;background:none;color:var(--wine);text-decoration:underline;text-underline-offset:4px;padding:0 8px}
+.btn.text:hover{background:none;color:#5c0b18}
+.tv .btn,.tv .live{min-height:60px;padding:0 24px}
+
+.filters{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 20px;display:grid;gap:12px}
+.fbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;background:var(--sand);padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;min-height:44px;padding:0 16px;border-radius:9px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.seg button:hover{background:#fff;color:var(--ink)}
+.seg button[aria-checked=true]{background:var(--wine-dark);color:#fff}
+.sel{position:relative;display:inline-flex}
+.sel select{width:210px;appearance:none;-webkit-appearance:none;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 40px 0 14px;font-weight:500;max-width:100%}
+[dir=rtl] .sel select{padding:0 14px 0 40px}
+.sel .i{position:absolute;inset-inline-end:12px;top:12px;pointer-events:none}
+.custom{display:inline-flex;gap:8px;align-items:center}
+.custom input{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:#fff}
+.custom[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:36px;color:var(--ink-2)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 6px 0 14px;border-radius:999px;background:var(--wine-t);color:#5c0b18;font-weight:600;border:1px solid #e6c3ca}
+[dir=rtl] .chip{padding:0 14px 0 6px}
+.chip button{border:0;background:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:inherit}
+.chip button:hover{background:#fff}
+.tv .filters{display:none}
+
+.sec{margin-top:var(--gap)}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:var(--pad) 28px}
+.tv .card{padding:16px 22px}
+.h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.h h2{font-size:var(--t-head);font-weight:600;line-height:1.3}
+.h .sub{color:var(--ink-2);font-size:var(--t-meta);font-weight:400}
+.h .grow{flex:1;min-width:0}
+.h .btn{min-height:40px;padding:0 14px}
+
+/* KPI strip */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:8px;text-decoration:none;color:inherit;align-content:start;position:relative}
+.kpi:hover{border-color:#b9aaaa;background:#fffdfd}
+.kpi .top{display:flex;gap:10px;align-items:center;color:var(--ink-2);font-weight:500}
+.kpi .top .tile{width:40px;height:40px;border-radius:12px}
+.kpi .top span:last-child{flex:1;min-width:0;padding-inline-end:20px}
+.kpi .row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.kpi .val{font-size:var(--t-val);line-height:1.05;font-weight:700;display:flex;align-items:baseline;gap:6px}
+.kpi .val small{font-size:var(--t-body);color:var(--ink-2);font-weight:500}
+.kpi .val.bad{color:var(--bad)}
+.spark{flex:none;display:block}
+.bar{height:10px;border-radius:99px;background:var(--neu-t);position:relative;overflow:visible}
+.bar i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:99px;display:block}
+.bar .mk{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);border-radius:2px;margin-inline-start:-1px}
+.f-ok{background:var(--ok)}.f-gold{background:var(--gold);border:1px solid #b88a00}.f-bad{background:var(--bad)}.f-wine{background:var(--wine)}
+.delta{display:inline-flex;gap:4px;align-items:center;font-weight:600;font-size:var(--t-meta)}
+.d-warn{color:var(--warn)}.kpi .val.warn{color:var(--warn)}.d-good{color:var(--ok)}.d-bad{color:var(--bad)}.d-neu{color:var(--ink-2)}
+.kpi .note{color:var(--ink-2);font-size:var(--t-meta)}
+.kpi .go{position:absolute;inset-inline-end:12px;top:14px;color:var(--ink-2)}
+
+/* visits cards */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:4px}
+.big{font-size:var(--t-big);line-height:1;font-weight:700;letter-spacing:0}
+.big small{font-size:var(--t-head);font-weight:500;color:var(--ink-2)}
+.pillp{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;font-weight:600;font-size:var(--t-meta)}
+.p-ok{background:var(--ok-t);color:var(--ok)}.p-warn{background:var(--warn-t);color:var(--warn)}.p-bad{background:var(--bad-t);color:var(--bad)}.p-neu{background:var(--neu-t);color:var(--neu)}.p-info{background:var(--info-t);color:var(--info)}
+.prog{margin:16px 0 8px}
+.prog .lab{display:flex;justify-content:space-between;color:var(--ink-2);font-size:var(--t-meta);margin-top:8px;gap:8px;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--ink-2);font-size:var(--t-meta);margin:14px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:16px;height:14px;border-radius:3px;display:inline-block;flex:none}
+.chart{position:relative;outline-offset:4px}
+.chart svg{display:block;width:100%}
+.chart .tip{position:absolute;z-index:5;pointer-events:none;background:#fff;border:1px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:var(--t-meta);line-height:1.35;white-space:nowrap}
+.chart .tip b{display:block;font-size:var(--t-body)}
+.chart[hidden]{display:none}
+.axis{fill:var(--ink-2);font-size:14px;font-family:var(--f)}
+.tv .axis{font-size:20px}
+.vwrap{max-height:290px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+table.dt{width:100%;border-collapse:collapse}
+.dt th,.dt td{padding:8px 14px;text-align:start;border-bottom:1px solid var(--line-2);white-space:nowrap}
+.dt th{position:sticky;top:0;background:var(--sand);font-weight:600}
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line-2)}
+.foot div{display:grid;gap:2px}
+.foot span{color:var(--ink-2);font-size:var(--t-meta)}
+.foot b{font-size:var(--t-head);font-weight:600}
+.foot small{font-size:var(--t-meta);color:var(--ink-2);font-weight:400}
+
+/* live ops */
+.live-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);align-items:stretch}
+.live-row>.card{display:flex;flex-direction:column}
+.mapbox{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:400px;flex:1;background:#f1eae6}
+.mapbox>svg{position:absolute;inset:0;width:100%;height:100%}
+.badge-now{position:absolute;inset-block-start:12px;inset-inline-start:12px;background:#fff;border:1px solid var(--line);border-radius:999px;min-height:36px;padding:0 12px;display:inline-flex;gap:8px;align-items:center;font-weight:600;z-index:3}
+.maplab{position:absolute;color:#5a5353;font-size:var(--t-meta);z-index:1;pointer-events:none}
+.pin{position:absolute;z-index:4;width:0;height:0}
+.pin .pt{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:grid;place-items:center;color:#fff;border:3px solid #fff;outline:1px solid var(--ink-2)}
+[dir=rtl] .pin .pt{margin:-22px -22px 0 0}
+.pin .lb{position:absolute;top:-20px;background:#fff;border:1px solid var(--ink);border-radius:10px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:600;font-size:var(--t-meta)}
+.pin .lb.r{left:30px}.pin .lb.l{right:30px}.pin .lb.b{top:28px}
+.mapleg{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:12px}
+.spill{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px 0 8px;border-radius:999px;font-weight:600;font-size:var(--t-meta);white-space:nowrap}
+[dir=rtl] .spill{padding:0 8px 0 12px}
+.s-atshop{background:var(--ok-t);color:var(--ok)}.s-moving{background:var(--info-t);color:var(--info)}.s-idle{background:var(--bad-t);color:var(--bad)}.s-notin{background:var(--warn-t);color:var(--warn)}.s-out{background:var(--neu-t);color:var(--neu)}
+.c-atshop{background:var(--ok)}.c-moving{background:var(--info)}.c-idle{background:var(--bad)}.c-notin{background:var(--warn)}.c-out{background:var(--neu)}
+.counts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.srch{position:relative;margin-bottom:8px}
+.srch input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 14px 0 42px;background:#fff}
+[dir=rtl] .srch input{padding:0 42px 0 14px}
+.srch .i{position:absolute;inset-inline-start:12px;top:12px;color:var(--ink-2)}
+.rn{list-style:none;padding:0;display:grid}
+.rn li{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.rn li:last-child{border-bottom:0;padding-bottom:0}
+.rn .l1{display:flex;gap:12px;align-items:center}
+.rn .l1 .nm{font-weight:600;flex:1;min-width:0}
+.rn .l2{color:var(--ink-2);font-size:var(--t-meta);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rn .shop{color:var(--ink);font-size:var(--t-body)}
+.gps{display:flex;gap:8px;align-items:center;background:var(--warn-t);color:var(--warn);border-radius:10px;padding:8px 12px;font-weight:600;font-size:var(--t-meta)}
+.rn a{color:var(--wine);font-weight:600;text-underline-offset:4px;display:inline-flex;gap:4px;align-items:center;min-height:32px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--wine-t);color:var(--wine);display:grid;place-items:center;font-weight:700;flex:none}
+
+/* table */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tools .srch{margin:0;min-width:260px}
+.tw{border:1px solid var(--line);border-radius:14px}
+table.mt{width:100%;border-collapse:separate;border-spacing:0}
+.mt th{position:sticky;top:0;z-index:2;background:var(--sand);text-align:start;font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap;padding:0}
+.mt th:first-child{border-start-start-radius:13px}.mt th:last-child{border-start-end-radius:13px}
+.mt th button{border:0;background:none;font-weight:600;min-height:48px;padding:0 14px;display:inline-flex;gap:6px;align-items:center;width:100%}
+.mt th button:hover{background:#efe3e3}
+.mt td{padding:14px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.mt tbody tr{cursor:pointer}
+.mt tbody tr:hover td{background:#fffafa}
+.mt tbody tr:last-child td{border-bottom:0}
+.mt .who b{display:block;font-weight:600}
+.mt .who span,.mt .sub{color:var(--ink-2);font-size:var(--t-meta);display:block}
+.mt .num{white-space:nowrap}
+.vb{min-width:150px}
+.vb .t{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-weight:600;white-space:nowrap}
+.vb .t span{color:var(--ink-2);font-weight:400;font-size:var(--t-meta)}
+.mt .go{color:var(--ink-2);width:36px}
+.tnote{color:var(--ink-2);font-size:var(--t-meta);margin-top:12px;display:flex;gap:8px;align-items:flex-start}
+.tv .col-x{display:none}
+
+/* states */
+.sk{background:var(--neu-t);border-radius:10px;display:block}
+.state{display:grid;justify-items:center;text-align:center;gap:10px;padding:36px 16px;color:var(--ink-2)}
+.state h3{color:var(--ink);font-size:var(--t-head)}
+.banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--bad-t);border:1px solid #efb7c0;color:#7d0f20;border-radius:14px;padding:12px 16px;margin:0 0 16px;font-weight:600}
+.banner .btn{margin-inline-start:auto;min-height:40px}
+.demo{margin-top:28px;color:var(--ink-2);font-size:var(--t-meta);text-align:center}
+.toast{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;z-index:70}
+.toast[hidden]{display:none}
+.dev[hidden]{display:none}
+.dev{position:fixed;inset-inline-end:16px;bottom:16px;z-index:60;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;gap:8px;flex-wrap:wrap;max-width:360px;font-size:14px}
+.dev button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 14px;min-height:40px;font-size:14px}
+.dev button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* TV */
+.tv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.tv3>.card{display:flex;flex-direction:column;min-width:0}
+.tv .foot,.tv .h .sub,.tv .head .pillp,.tv .mapleg,.tv .tnote,.tv .h .btn{display:none}
+.tv .big small{font-size:var(--t-meta)}
+.tv .mapbox{min-height:300px}
+.tv .title{padding:14px 0 10px}.tv .title p{display:none}
+.tv .kpi{padding:12px 16px;gap:6px}.tv .kpi .top .tile{width:48px;height:48px}.tv .kpi .go{display:none}
+.tv .sec{margin-top:14px}
+.tv .legend{margin:8px 0 2px}
+.tv .foot{margin-top:8px;padding-top:10px}
+.tv .prog{margin:10px 0 6px}
+.tv .h{margin-bottom:6px}
+.tv .tools,.tv .tnote,.tv .demo,.tv .h .btn,.tv .col-r,.tv .rnwrap{display:none}
+.tv .live-row{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.tv .mt td{padding:8px 14px}
+.tv .who span,.tv .c-status .sub,.tv .vb .t span{display:none}
+.tv .mt td{padding:6px 14px}.tv .mt th button{min-height:40px}.tv .vb .t{margin-bottom:4px}.tv .h{margin-bottom:2px}.tv .tw{border-radius:10px}
+.tv .sec{margin-top:10px}.tv .title{padding:4px 0 2px}.tv .mt td{padding:3px 14px}.tv .mt th button{min-height:36px}.tv .kpi .delta{font-size:16px}.tv .appbar-in{padding:4px 40px}
+.tv .delta{white-space:nowrap}.tv .kpi .delta svg{display:none}
+.tv .chart{margin-top:0}.tv .legend{font-size:var(--t-meta)}
+.tv .mt tbody tr{cursor:default}
+.tv .mt .go{display:none}
+.tv .pin .lb{min-height:46px}
+.tv .vb{min-width:180px}
+
+@media (max-width:1100px){
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .two,.live-row{grid-template-columns:minmax(0,1fr)}
+  .mapbox{min-height:420px}
+}
+@media (max-width:900px){
+  .mt thead{display:none}
+  .mt,.mt tbody{display:block}
+  .mt tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;padding:16px;border-bottom:1px solid var(--line-2)}
+  .mt tbody tr:last-child{border-bottom:0}
+  .mt td{display:block;padding:0;border:0}
+  .mt td.c-who,.mt td.c-status,.mt td.c-vis{grid-column:1/-1}
+  .mt td[data-l]::before{content:attr(data-l);display:block;color:var(--ink-2);font-size:var(--t-meta)}
+  .mt td.c-who::before,.mt td.c-status::before,.mt td.c-vis::before{display:none}
+  .mt td.go{display:none}
+  .sortsel{display:inline-flex!important}
+}
+.sortsel{display:none}
+@media (max-width:640px){
+  .wrap{padding:0 16px 96px}
+  .appbar-in{padding:10px 16px}.appbar nav a:not(.lang){display:none}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpis .kpi:last-child{grid-column:1/-1}
+  .title h1{font-size:28px}
+  .card{padding:18px 16px}
+  .big{font-size:44px}
+  .foot{grid-template-columns:minmax(0,1fr)}
+  .seg{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+  .seg button{padding:0 8px}
+  .fbar>.sel{flex:1 1 100%}.sel select{width:100%}
+  .mapbox{min-height:400px}
+  .tools .srch{min-width:0;flex:1 1 100%}
+  .kpi .spark,.kpi .go{display:none}
+  .kpi .top span:last-child{padding-inline-end:0}
+  .h{flex-wrap:wrap}.h .grow{flex:1 1 180px}.h .btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-chevrons-up-down" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol><symbol id="i-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 12-4-4-4 4" /> <path d="M12 16V8" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-circle-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /></symbol><symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /> <line x1="4" x2="4" y1="22" y2="15" /></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /></symbol><symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9" /> <line x1="4" x2="20" y1="15" y2="15" /> <line x1="10" x2="8" y1="3" y2="21" /> <line x1="16" x2="14" y1="3" y2="21" /></symbol><symbol id="i-image-off" viewBox="0 0 24 24"><line x1="2" x2="22" y1="2" y2="22" /> <path d="M10.41 10.41a2 2 0 1 1-2.83-2.83" /> <line x1="13.5" x2="6" y1="13.5" y2="21" /> <line x1="18" x2="21" y1="12" y2="15" /> <path d="M3.59 3.59A1.99 1.99 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59" /> <path d="M21 15V5a2 2 0 0 0-2-2H9" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /></symbol><symbol id="i-lock-open" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 9.9-1" /></symbol><symbol id="i-log-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /> <polyline points="10 17 15 12 10 7" /> <line x1="15" x2="3" y1="12" y2="12" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7" /> <line x1="21" x2="9" y1="12" y2="12" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-map-pinned" viewBox="0 0 24 24"><path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0" /> <circle cx="12" cy="8" r="2" /> <path d="M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712" /></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol><symbol id="i-medal" viewBox="0 0 24 24"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" /> <path d="M11 12 5.12 2.2" /> <path d="m13 12 5.88-9.8" /> <path d="M8 7h8" /> <circle cx="12" cy="17" r="5" /> <path d="M12 18v-2h-.5" /></symbol><symbol id="i-message-square" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-navigation" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3" /> <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /> <circle cx="18" cy="5" r="3" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M8 14s1.5 2 4 2 4-2 4-2" /> <line x1="9" x2="9.01" y1="9" y2="9" /> <line x1="15" x2="15.01" y1="9" y2="9" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /> <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" /> <path d="M2 7h20" /> <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" /></symbol><symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /> <polyline points="16 7 22 7 22 13" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /> <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /> <path d="M4 22h16" /> <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /> <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /> <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></symbol><symbol id="i-tv" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol></defs></svg>
+<header class="appbar"><div class="appbar-in">
+<svg class="logo" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 1l14 4v13c0 9-6 15-14 19C9 33 3 27 3 18V5z" fill="#0b0d11" stroke="#e6b103" stroke-width="2"/><path d="M17 9l2.4 4.9 5.4.8-3.9 3.8.9 5.4L17 21.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z" fill="#e6b103"/></svg>
+<b id="brand">Super Stars</b><nav id="nav" aria-label="Main"></nav></div></header>
+<main class="wrap" id="main"><div id="root"></div></main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="dev" id="dev" hidden></div>
+<script>
+const P=new URLSearchParams(location.search);
+const LANG=P.get('lang')==='ar'?'ar':'en', TV=P.get('tv')==='1', DEV=P.get('dev')==='1';
+const STATE=['loading','empty','error'].includes(P.get('state'))?P.get('state'):'default';
+const RTL=LANG==='ar';
+document.documentElement.lang=LANG;document.documentElement.dir=RTL?'rtl':'ltr';
+if(TV)document.body.classList.add('tv');
+if(RTL)document.body.classList.add('ar');
+const L=(e,a)=>RTL?a:e;
+const nf=n=>new Intl.NumberFormat('en-US').format(n);
+const LOC=RTL?'ar-SA-u-ca-gregory-nu-latn':'en-GB';
+const fd=(d,o)=>new Intl.DateTimeFormat(LOC,o).format(d);
+const TODAY=new Date(2026,11,6);
+const ic=(n,s=20,c='')=>`<svg class="i ${c}" width="${s}" height="${s}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const ICS=TV?28:20;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fr=(a,b)=>`<bdi dir="ltr">${a} / ${b}</bdi>`;
+const ROWS=P.get('rows')==='12'?12:4;
+const q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* ---------- illustrative data ---------- */
+const ZONES={z1:[L('Zone 1 · South Jeddah','المنطقة 1 · جنوب جدة')],z3:[L('Zone 3 · East of Haramain & Jason Rd','المنطقة 3 · شرق الحرمين وطريق جيسون')],z4:[L('Zone 4 · Al Rawdah','المنطقة 4 · الروضة')]};
+const M=[
+ {id:'fahd',en:'Fahd Essam Eleqali',ar:'فهد عصام العقيلي',zone:'z1',plan:38,done:15,missed:0,st:'idle',stText:L('Idle 36 min','خامل 36 د'),stShort:L('Idle 36 min','خامل 36 د'),shopCode:'WJ2306',shop:'مؤسسة الريان الخليجي التجارية',left:'14:56',gps:L('No GPS update for 51 min · last 14:56','لا تحديث GPS منذ 51 دقيقة · آخر تحديث 14:56'),cin:'07:43',cout:null,hours:L('8 h 04 min','8س 04د'),avg:9,pw:8,p1:2,p0:5,pn:15,km:180,x:38,y:72,share:L('Shares route with Abdullah','يشارك المسار مع عبدالله')},
+ {id:'firas',en:'Firas Issam Ahmed Al-Aqili',ar:'فراس عصام أحمد العقيلي',zone:'z3',plan:6,done:3,missed:1,st:'idle',stText:L('Idle 4 h 11 min','خامل 4س 11د'),stShort:L('Idle 4 h','خامل 4س'),shopCode:'WJ1943',shop:'مؤسسة نجود عبدالعزيز الحلبي',left:'11:37',gps:L('No GPS update for 4 h 10 min · last 11:37','لا تحديث GPS منذ 4س 10د · آخر تحديث 11:37'),cin:'09:30',cout:null,hours:L('6 h 17 min','6س 17د'),avg:2,pw:1,p1:1,p0:1,pn:3,km:17,x:70,y:47},
+ {id:'abdullah',en:'Abdullah Tawfiq Aldraimli',ar:'عبدالله توفيق الدريملي',zone:'z1',plan:14,done:0,missed:0,st:'notin',stText:L('Not checked in','لم يسجّل الحضور'),stShort:'',shopCode:null,cin:null,cout:null,hours:'—',avg:null,pw:0,p1:0,p0:0,pn:0,km:0,share:L('Shares route with Fahd','يشارك المسار مع فهد')},
+ {id:'rayan',en:'Rayan Khalid Seifan',ar:'ريان خالد سيفان',zone:'z4',plan:21,done:20,missed:1,st:'out',stText:L('Checked out 15:07','سجّل الخروج 15:07'),stShort:L('Out 15:07','خروج 15:07'),shopCode:'WJ2120',shop:'مؤسسة الندى للتموينات',left:'15:07',cin:'07:52',cout:'15:07',hours:L('7 h 15 min','7س 15د'),avg:6,pw:14,p1:1,p0:3,pn:18,km:96,x:48,y:22}
+];
+
+const MX=[
+ ['Khalid Omar Basalem','خالد عمر باسالم','z1',18,14,0,'atshop',L('At shop','في المتجر'),'07:48',null,9,10,3,2,13,64],
+ ['Majed Saleh Al-Zahrani','ماجد صالح الزهراني','z3',22,19,1,'moving',L('Moving','في الطريق'),'07:55',null,7,12,4,3,19,88],
+ ['Yasser Hamed Bakhsh','ياسر حامد بخش','z4',16,16,0,'out',L('Checked out 14:52','سجّل الخروج 14:52'),'07:40','14:52',8,15,1,0,16,71],
+ ['Ibrahim Nasser Al-Ghamdi','إبراهيم ناصر الغامدي','z1',20,11,2,'atshop',L('At shop','في المتجر'),'08:12',null,10,6,3,5,14,59],
+ ['Sultan Ahmed Fallatah','سلطان أحمد فلاتة','z3',14,13,0,'moving',L('Moving','في الطريق'),'07:36',null,8,11,2,1,13,52],
+ ['Talal Yahya Hakami','طلال يحيى حكمي','z4',19,17,1,'out',L('Checked out 15:20','سجّل الخروج 15:20'),'07:51','15:20',7,13,3,2,17,83],
+ ['Mohammed Zaid Al-Harbi','محمد زيد الحربي','z1',12,0,0,'notin',L('Not checked in','لم يسجّل الحضور'),null,null,null,0,0,0,0,0],
+ ['Nawaf Hassan Qurashi','نواف حسن قريشي','z3',17,12,1,'atshop',L('At shop','في المتجر'),'08:05',null,9,9,4,3,12,47]
+].map((a,i)=>({id:'x'+i,en:a[0],ar:a[1],zone:a[2],plan:a[3],done:a[4],missed:a[5],st:a[6],stText:a[7],cin:a[8],cout:a[9],avg:a[10]||null,pw:a[11],p1:a[12],p0:a[13],pn:a[14],km:a[15],shopCode:a[8]?'WJ'+(2100+i*37):null,left:'15:'+String(10+i*3).padStart(2,'0'),hours:a[8]?L('7 h 10 min','7س 10د'):'—',x:0,y:0}));
+const mName=m=>RTL?m.ar:m.en;
+const V=[72,76,74,79,68,73,0,75,77,71,66,74,78,0,70,75,79,72,64,73,0,74,76,77,69,73,75,0,70]; /* Nov 7 .. Dec 5 */
+const NOV1_5=365, PLAN_DAY=79, TARGET=0.9;
+const FIL={period:P.get('period')||'today',city:'all',zone:P.get('zone')||'all',m:P.get('m')||'all',from:'2026-12-01',to:'2026-12-06',q:'',sort:'status',dir:1};
+const PER=['today','week','month','year','custom'];
+if(!PER.includes(FIL.period))FIL.period='today';
+const PERL={today:L('Today','اليوم'),week:L('This week','هذا الأسبوع'),month:L('This month','هذا الشهر'),year:L('This year','هذه السنة'),custom:L('Custom','مخصص')};
+const PREV={today:L('yesterday','أمس'),week:L('last week','الأسبوع الماضي'),month:L('last month','الشهر الماضي'),year:L('last year','السنة الماضية'),custom:L('previous range','الفترة السابقة')};
+const sel=()=>M.filter(m=>(FIL.zone==='all'||m.zone===FIL.zone)&&(FIL.m==='all'||m.id===FIL.m));
+const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+const kMult=()=>{if(FIL.period==='week')return 2.6;if(FIL.period==='month')return 5.4;if(FIL.period==='year')return 62;if(FIL.period==='custom'){const d=Math.max(1,Math.round((new Date(FIL.to)-new Date(FIL.from))/864e5)+1);return Math.max(1,d*.9)}return 1};
+const mmss=min=>{const h=Math.floor(min/60),m=Math.round(min%60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
+const toMin=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
+
+/* ---------- helpers ---------- */
+function toast(t){const e=q('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+const wip=()=>toast(L('Opens the detail page (not part of this mock).','يفتح صفحة التفاصيل (ليست جزءًا من هذا النموذج).'));
+function spark(vals,color,w=84,h=30){const mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;const pts=vals.map((v,i)=>[(RTL?w-(i/(vals.length-1))*(w-6)-3:(i/(vals.length-1))*(w-6)+3),h-4-((v-mn)/r)*(h-8)]);
+ return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="3.5" fill="${color}"/></svg>`}
+const pillS=(st,txt)=>{const I={atshop:'store',moving:'navigation',idle:'clock',notin:'circle-minus',out:'log-out'}[st];return `<span class="spill s-${st}">${ic(I,ICS)}${esc(txt)}</span>`};
+const STN={atshop:L('At shop','في المتجر'),moving:L('Moving','في الطريق'),idle:L('Idle 30+ min','خامل 30+ دقيقة'),notin:L('Not checked in','لم يسجّل الحضور'),out:L('Checked out','سجّل الخروج')};
+const initials=m=>mName(m).split(' ').slice(0,2).map(w=>w[0]).join('');
+
+/* ---------- derived numbers (all computed, no hand-typed totals) ---------- */
+function derive(){
+  const s=sel(), f=sum(s,'plan')/79, P=sum(s,'plan'), D=sum(s,'done');
+  const wdays=[];const items=[];
+  for(let i=0;i<30;i++){const d=new Date(TODAY);d.setDate(d.getDate()-(29-i));const fri=d.getDay()===5,today=i===29;
+    items.push({d,fri,today,v:today?D:Math.round(V[i]*f),plan:fri?0:P});}
+  const tgt=Math.round(P*TARGET);
+  const done=items.filter(x=>!x.today&&!x.fri);
+  const below=done.filter(x=>x.v<tgt).length;
+  const best=done.reduce((a,b)=>b.v>=a.v?b:a,done[0]||{v:0,d:TODAY});
+  const avgDay=done.length?done.reduce((a,b)=>a+b.v,0)/done.length:0;
+  /* months Jan..Dec 2026 */
+  const ppd=[60,60,60,66,66,66,72,72,72,79,79,79], ratio=[.88,.91,.82,.90,.93,.92,.89,.94,.90,.92];
+  const months=[];
+  const wdIn=m=>{let n=0;const dim=new Date(2026,m+1,0).getDate();for(let d=1;d<=dim;d++)if(new Date(2026,m,d).getDay()!==5)n++;return n};
+  for(let m=0;m<12;m++){const wd=wdIn(m);const plan=Math.round(wd*ppd[m]*f*(m===11?79/79:1));
+    let v;if(m<10)v=Math.round(plan*ratio[m]);else if(m===10)v=Math.round(f*(NOV1_5+V.slice(0,24).reduce((a,b)=>a+b,0)));else v=items.filter(x=>x.d.getMonth()===11).reduce((a,b)=>a+b.v,0);
+    months.push({m,d:new Date(2026,m,1),wd,plan:m===11?wd*P:plan,v,cur:m===11});}
+  const dec=months[11];
+  const decDone=items.filter(x=>x.d.getMonth()===11&&!x.today&&!x.fri);
+  const doneDays=decDone.length, doneSum=decDone.reduce((a,b)=>a+b.v,0);
+  const proj=doneDays?Math.round(doneSum/doneDays*dec.wd):0;
+  const planToDate=doneDays*P;
+  const nov15=Math.round(NOV1_5*f);
+  return {s,f,P,D,items,tgt,below,belowOf:done.length,best,avgDay,months,dec,proj,doneSum,doneDays,planToDate,nov15,
+    pwd:doneDays?doneSum/doneDays:0, nov15pwd:NOV1_5*f/5};
+}
+
+/* ---------- generic bar chart (inline SVG, drawn at 1:1 px so text stays >= 14px) ---------- */
+let UID=0,ACT=null;
+function chart(host,o){
+  const W=Math.max(260,host.clientWidth||600),H=o.h,n=o.items.length;
+  const GUT=TV?80:58,OUT=TV?32:18;const pl=RTL?OUT:GUT,pr=RTL?GUT:OUT,pt=36,pb=34;
+  const iw=W-pl-pr,ih=H-pt-pb;
+  const mx=Math.max(o.max,...o.items.map(i=>Math.max(i.v,i.plan||0,i.proj||0)))*1.06;
+  const band=iw/n, bw=Math.max(4,Math.min(o.maxBar||38,band*(o.fill||.62)));
+  const X=i=>pl+(RTL?(n-1-i):i)*band+band/2, Y=v=>pt+ih-(v/mx)*ih;
+  const id='h'+(++UID);let g='';
+  let ticks=o.ticks;if(ticks.length>2&&Math.abs(Y(ticks[1])-Y(ticks[0]))<(TV?34:26))ticks=ticks.filter((t,i)=>i%2===0);
+  const GX=RTL?W-pr+8:pl-8, GA=RTL?'start':'end';
+  ticks.forEach(t=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(t)}" y2="${Y(t)}" stroke="#e3dcd6" stroke-width="1"/><text class="axis ytick" direction="ltr" x="${GX}" y="${Y(t)+5}" text-anchor="${GA}">${nf(t)}</text>`});
+  g+=`<text class="axis ytitle" direction="ltr" x="${RTL?W-4:4}" y="20" text-anchor="${RTL?'end':'start'}" style="fill:#252525;font-weight:600">${esc(o.unit||'')}</text>`;
+  o.items.forEach((it,i)=>{
+    const x=X(i)-bw/2, y=Y(it.v), h=Math.max(it.v?2:0,pt+ih-y);
+    if(it.fri){g+=`<rect x="${x}" y="${Y(mx/ (o.hatch||5))}" width="${bw}" height="${pt+ih-Y(mx/(o.hatch||5))}" fill="url(#${id})" stroke="#8b7d7d" stroke-width="1" stroke-dasharray="3 2"/>`}
+    else if(it.proj){g+=`<rect x="${x+1}" y="${Y(it.proj)}" width="${bw-2}" height="${Y(it.v)-Y(it.proj)}" fill="none" stroke="#7a5600" stroke-width="2" stroke-dasharray="4 3"/><rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="#e6b103" stroke="#252525" stroke-width="2"/>`}
+    else if(it.today){g+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="#e6b103" stroke="#252525" stroke-width="2"/>`}
+    else if(it.below){g+=`<rect x="${x+1}" y="${y+1}" width="${bw-2}" height="${Math.max(0,h-1)}" fill="#f6e3e7" stroke="#881023" stroke-width="2" stroke-dasharray="3 2"/>`}
+    else g+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="#881023"/>`;
+    if(it.plan&&o.planMark==='tick')g+=`<line x1="${X(i)-bw/2-3}" x2="${X(i)+bw/2+3}" y1="${Y(it.plan)}" y2="${Y(it.plan)}" stroke="#252525" stroke-width="3"/>`;
+    if(o.labels&&it.cur){g+=`<text class="axis vlab" x="${X(i)}" y="${y-10}" text-anchor="middle" style="fill:#252525;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round">${o.fmt?o.fmt(it.v):it.v}</text><text class="axis plab" x="${X(i)}" y="${Y(it.plan)-8}" text-anchor="middle">${o.fmt?o.fmt(it.plan):it.plan}</text>`}
+    else if(o.labels&&band>=40&&!it.fri)g+=`<text class="axis" x="${X(i)}" y="${Math.min(y,it.proj?Y(it.proj):y)-(it.plan&&o.planMark==='tick'&&Y(it.plan)<y?(y-Y(it.plan)):0)-6}" text-anchor="middle" style="fill:#252525;font-weight:600">${o.fmt?o.fmt(it.v):it.v}</text>`;
+    if(o.anchorEnd?(n-1-i)%o.step===0:(i===n-1||(i%o.step===(RTL?(n-1)%o.step:0)&&!(o.step>1&&i===n-2))))g+=`<text class="axis" x="${X(i)}" y="${H-10}" text-anchor="middle" ${it.today?'style="fill:#252525;font-weight:700"':''}>${esc(it.tick)}</text>`;
+  });
+  if(o.planMark==='line'){let d='';let prev=null;o.items.forEach((it,i)=>{if(!it.plan){prev=null;return}const a=X(i)-band/2,b=X(i)+band/2;d+=`M${a} ${Y(it.plan)}H${b}`});g+=`<path d="${d}" stroke="#252525" stroke-width="3" fill="none"/>`}
+  const hover=`<rect id="${id}x" x="0" y="${pt}" width="0" height="${ih}" fill="none" stroke="#252525" stroke-width="2" rx="4" style="display:none"/>`;
+  let tl='';
+  if(o.target!=null){const ty=Y(o.target);tl=`<line x1="${pl}" x2="${W-pr}" y1="${ty}" y2="${ty}" stroke="#7a5600" stroke-width="2" stroke-dasharray="7 5"/>`;
+    const lw=o.targetLabel.length*(TV?11:8.4)+52;const lx=RTL?pl:W-pr-lw;tl+=`<rect x="${lx}" y="3" width="${lw}" height="26" rx="13" fill="#fcefc7" stroke="#7a5600" stroke-width="1"/><line x1="${lx+10}" x2="${lx+28}" y1="16" y2="16" stroke="#7a5600" stroke-width="2" stroke-dasharray="4 3"/><text class="axis" x="${lx+36}" y="21" text-anchor="start" style="fill:#7a5600;font-weight:600">${esc(o.targetLabel)}</text>`}
+  host.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria)}"><defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f6eeee"/><line x1="0" y1="0" x2="0" y2="6" stroke="#8b7d7d" stroke-width="2"/></pattern></defs>${g}${tl}${hover}</svg><div class="tip" role="status" hidden></div><div class="sr" aria-live="polite"></div>`;
+  const tip=q('.tip',host),live=q('.sr',host),box=q('#'+id+'x',host);let cur=-1;
+  const show=i=>{if(i<0||i>=n)return;if(ACT&&ACT!==hide)ACT();ACT=hide;cur=i;const it=o.items[i];tip.hidden=false;tip.innerHTML=o.tip(it);
+    box.setAttribute('x',X(i)-band/2+1);box.setAttribute('width',band-2);box.style.display='';
+    const tw=tip.offsetWidth;let lx=X(i)-tw/2;lx=Math.max(0,Math.min(W-tw,lx));tip.style.left=lx+'px';tip.style.top='0px';live.textContent=tip.textContent};
+  function hide(){tip.hidden=true;box.style.display='none';cur=-1;if(ACT===hide)ACT=null}
+  host.onpointermove=e=>{const r=host.getBoundingClientRect();let x=e.clientX-r.left-pl;if(RTL)x=iw-x;const i=Math.floor(x/band);if(i>=0&&i<n)show(i);else hide()};
+  host.onpointerleave=()=>{if(document.activeElement!==host)hide()};
+  host.onfocus=()=>{show(cur<0?n-1:cur)};host.onblur=hide;
+  host.onkeydown=e=>{const k=e.key;const d=(k==='ArrowRight'?1:k==='ArrowLeft'?-1:0)*(RTL?-1:1);if(d){e.preventDefault();show(Math.max(0,Math.min(n-1,(cur<0?n-1:cur)+d)))}else if(k==='Home'){e.preventDefault();show(0)}else if(k==='End'){e.preventDefault();show(n-1)}else if(k==='Escape')hide()};
+}
+function mountChart(host,o){const draw=()=>chart(host,o);draw();let w=host.clientWidth;new ResizeObserver(()=>{if(host.clientWidth!==w){w=host.clientWidth;draw()}}).observe(host)}
+
+/* ---------- sections ---------- */
+function appbar(){
+  q('#nav').innerHTML=`<a href="#" aria-current="page">${L('Dashboard','لوحة المتابعة')}</a><a href="#" onclick="wip();return false">${L('Shops','المتاجر')}</a><a href="#" onclick="wip();return false">${L('Merchandisers','المسوّقون')}</a><a href="#" onclick="wip();return false">${L('Reports','التقارير')}</a><a class="lang" href="?${new URLSearchParams({...Object.fromEntries(P),lang:RTL?'en':'ar'})}">${ic('languages',20)}${RTL?'English':'العربية'}</a>`;
+}
+function titleRow(){
+  const tvUrl=new URLSearchParams(P);if(TV)tvUrl.delete('tv');else tvUrl.set('tv','1');
+  return `<div class="title"><div class="grow"><h1>${L('Leadership dashboard','لوحة القيادة')}</h1><p>${L('Merchandiser field operations in Jeddah · '+fd(TODAY,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),'العمليات الميدانية للمسوّقين في جدة · '+fd(TODAY,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</p></div>
+  <span class="live">${'<span class="dot"></span>'}${L('Live · updated 15:47','مباشر · آخر تحديث 15:47')}</span>
+  <button class="btn" id="refresh">${ic('refresh-cw',20)}${L('Refresh','تحديث')}</button>
+  <a class="btn ${TV?'':'gold'}" href="?${tvUrl}" style="text-decoration:none">${ic('tv',ICS)}${TV?L('Exit TV mode','إنهاء وضع الشاشة'):L('TV mode','وضع الشاشة')}</a></div>`}
+function filterBar(){
+  const zopts=Object.entries(ZONES).map(([k,v])=>`<option value="${k}" ${FIL.zone===k?'selected':''}>${v}</option>`).join('');
+  const mopts=M.map(m=>`<option value="${m.id}" ${FIL.m===m.id?'selected':''}>${esc(mName(m))}</option>`).join('');
+  const chips=[];
+  if(FIL.period!=='today')chips.push(['period',L('Period: ','الفترة: ')+PERL[FIL.period]]);
+  if(FIL.zone!=='all')chips.push(['zone',ZONES[FIL.zone][0]]);
+  if(FIL.m!=='all')chips.push(['m',mName(M.find(m=>m.id===FIL.m))]);
+  return `<section class="filters" aria-label="${L('Filters','عوامل التصفية')}"><div class="fbar">
+   <div class="seg" role="radiogroup" aria-label="${L('Period','الفترة')}">${PER.map(p=>`<button role="radio" aria-checked="${FIL.period===p}" data-per="${p}">${PERL[p]}</button>`).join('')}</div>
+   <div class="custom" ${FIL.period==='custom'?'':'hidden'}><input type="date" id="from" value="${FIL.from}" aria-label="${L('From','من')}"><span aria-hidden="true">–</span><input type="date" id="to" value="${FIL.to}" aria-label="${L('To','إلى')}"></div>
+   <label class="sel"><span class="sr">${L('City','المدينة')}</span><select id="city"><option>${L('Jeddah','جدة')}</option><option disabled>${L('Riyadh (not in pilot)','الرياض (خارج التجربة)')}</option></select>${ic('chevron-down',20)}</label>
+   <label class="sel"><span class="sr">${L('Zone','المنطقة')}</span><select id="zone"><option value="all">${L('All zones','كل المناطق')}</option>${zopts}</select>${ic('chevron-down',20)}</label>
+   <label class="sel"><span class="sr">${L('Merchandiser','المسوّق')}</span><select id="mer"><option value="all">${L('All merchandisers','كل المسوّقين')}</option>${mopts}</select>${ic('chevron-down',20)}</label>
+  </div>
+  <div class="chips" aria-live="polite">${chips.length?`<span>${L('Active filters:','عوامل التصفية:')}</span>`+chips.map(([k,t])=>`<span class="chip"><bdi>${esc(t)}</bdi><button data-rm="${k}" aria-label="${L('Remove filter','إزالة العامل')} ${esc(t)}">${ic('x',20)}</button></span>`).join('')+`<button class="btn text" id="reset">${L('Reset filters','إعادة ضبط')}</button>`:`<span>${L(`Showing all ${ROWS} merchandisers in Jeddah, today.`,`عرض جميع المسوّقين (${ROWS}) في جدة، اليوم.`)}</span>`}</div></section>`}
+
+function kpiStrip(d){
+  const s=d.s,k=kMult(),today=FIL.period==='today';
+  const on=s.filter(m=>['idle','atshop','moving'].includes(m.st)).length, notin=s.filter(m=>m.st==='notin').length,out=s.filter(m=>m.st==='out').length;
+  const ci=s.filter(m=>m.cin).map(m=>toMin(m.cin));const start=ci.length?Math.round(ci.reduce((a,b)=>a+b,0)/ci.length):null;
+  const missed=Math.round(sum(s,'missed')*k);
+  const tv=s.reduce((a,m)=>a+(m.avg||0)*m.done,0),td=sum(s.filter(m=>m.avg),'done'),avg=td?tv/td:null;
+  const pw=sum(s,'pw'),pn=sum(s,'pn'),p1=sum(s,'p1'),p0=sum(s,'p0');
+  const ppct=pn?Math.round(pw/pn*100):0;
+  const pv=PREV[FIL.period];
+  const lvOn=(today?on:s.length*.86)/(s.length||1)<.8?'d-bad':'d-warn';
+  const lvShift=start&&start-480>30?'d-bad':'d-warn';
+  const planTot=sum(s,'plan')*k, lvMiss=planTot&&missed/planTot>=.05?'d-bad':'d-warn';
+  const lvAvg=avg&&avg/8<.8?'d-bad':'d-warn';
+  const dl=(cls,arrow,txt)=>`<span class="delta ${cls}">${ic(arrow,20)}${txt}</span>`;
+  const T=[
+   {ic:'users',tone:'t-wine',label:L('On duty now','على رأس العمل'),val:today?`<bdi>${on}</bdi><small>${RTL?'من <bdi>'+s.length+'</bdi>':'of '+s.length}</small>`:`<bdi>${(s.length*.86).toFixed(1)}</bdi><small>${RTL?'من <bdi>'+s.length+'</bdi>':'of '+s.length}</small>`,pct:s.length?(today?on:s.length*.86)/s.length*100:0,fill:'f-wine',note:today?L(`${notin} not checked in · ${out} checked out`,`${notin} لم يسجّل · ${out} سجّل الخروج`):L('Average per day','المتوسط اليومي'),delta:dl(lvOn,'arrow-down',L(`1 fewer · worse than ${pv}`,`أقل بواحد · أسوأ من ${pv}`)),sp:[4,4,4,3,4,3,on],c:'#881023'},
+   {ic:'clock',tone:'t-warn',label:L('Shift start','بدء الدوام'),val:start?`<bdi dir="ltr">${mmss(start)}</bdi>`:'—',note:L('Average · planned 08:00','المتوسط · المخطط 08:00'),delta:dl(lvShift,'arrow-up',L(`17 min later · worse than ${pv}`,`أبكر بـ 17 دقيقة · أسوأ من ${pv}`).replace(L('x','x'),'')),sp:[8.1,8.2,8.3,8.1,8.1,8.1,(start||500)/60],c:'#7a5600',raw:true},
+   {ic:'triangle-alert',tone:missed?(lvMiss==='d-bad'?'t-bad':'t-warn'):'t-ok',label:L('Missed visits','زيارات فائتة'),val:`<bdi>${missed}</bdi><small>${L('shops not covered','متاجر لم تُزر')}</small>`,valcls:missed?(lvMiss==='d-bad'?'bad':'warn'):'',note:missed?L('Missed on the planned day · follow up','فاتت في يوم الخطة · تحتاج متابعة'):L('Nothing missed','لا يوجد'),delta:dl(lvMiss,'arrow-up',L(`1 more · worse than ${pv}`,`أكثر بواحد · أسوأ من ${pv}`)),sp:[1,0,2,1,0,1,sum(s,'missed')],c:'#a7162b'},
+   {ic:'timer',tone:'t-warn',label:L('Time per shop','الوقت لكل متجر'),val:avg?`<bdi>${avg.toFixed(0)}</bdi><small>${L('min','د')}</small>`:'—',pct:avg?Math.min(100,avg/8*100):0,fill:'f-gold',mark:100,note:L('Average · target 8 min, 1 min below','المتوسط · الهدف 8 دقائق، أقل بدقيقة'),delta:dl(lvAvg,'arrow-down',L(`1 min shorter · worse than ${pv}`,`أقصر بدقيقة · أسوأ من ${pv}`)),sp:[8,8,9,8,8,8,avg||7],c:'#7a5600'},
+   {ic:'image',tone:'t-gold',label:L('Posters (2+)','ملصقات (2+)'),val:`<bdi>${pw}</bdi><small>${RTL?'من <bdi>'+pn+'</bdi>':'of '+pn}</small>`,pct:ppct,fill:'f-gold',note:L(`Shops with 2+ posters · ${p1} with one · ${p0} none`,`متاجر بها ملصقان أو أكثر · ${p1} بملصق واحد · ${p0} بدون`),delta:dl('d-good','arrow-up',L(`6 pts higher · better than ${pv}`,`أعلى بـ 6 نقاط · أفضل من ${pv}`)),sp:[58,60,55,62,59,58,ppct],c:'#7a5600',link:L('View shops','عرض المتاجر')}
+  ];
+  T[1].delta=dl(lvShift,'arrow-up',L(`17 min later · worse than ${pv}`,`متأخر بـ 17 دقيقة · أسوأ من ${pv}`));
+  return `<section class="sec kpis" aria-label="${L('Key numbers','المؤشرات الرئيسية')}">`+T.map((t,i)=>`<a class="kpi" href="#" onclick="wip();return false" aria-label="${esc(t.label)}">
+   <span class="go flip">${ic('chevron-right',20)}</span>
+   <div class="top"><span class="tile ${t.tone}">${ic(t.ic,ICS+(TV?0:2))}</span><span>${t.label}</span></div>
+   <div class="row"><div class="val ${t.valcls||''}">${t.val}</div>${TV?'':spark(t.sp.map(Number),t.c)}</div>
+   ${t.pct!=null?`<div class="bar" role="img" aria-label="${Math.round(t.pct)}%"><i class="${t.fill}" style="width:${Math.min(100,t.pct)}%"></i>${t.mark?`<b class="mk" style="inset-inline-start:${t.mark}%"></b>`:''}</div>`:''}
+   <div class="note">${t.note}</div>${t.delta}</a>`).join('')+`</section>`}
+
+function dailyCard(d){
+  const pct=d.P?Math.round(d.D/d.P*100):0;
+  const toT=Math.max(0,d.tgt-d.D);
+  const sumTxt=L(`Daily visits, last 30 days. Today ${d.D} of ${d.P} planned (${pct}%). Daily target ${d.tgt}. ${d.below} of ${d.belowOf} working days were below target. Fridays are weekend days with no plan.`,`الزيارات اليومية لآخر 30 يومًا. اليوم ${d.D} من ${d.P} مخططة (${pct}%). الهدف اليومي ${d.tgt}. ${d.below} من ${d.belowOf} أيام عمل كانت دون الهدف. الجمعة عطلة بلا خطة.`);
+  const fm=x=>fd(x,{weekday:'short',day:'numeric',month:'short'});
+  return `<article class="card" id="daily" aria-labelledby="dh"><div class="h"><span class="tile t-wine">${ic('calendar',ICS+2)}</span><div class="grow"><h2 id="dh">${L('Daily visits','الزيارات اليومية')}</h2><p class="sub" id="dsub">${L('Visits per day, last 30 days. Follows City, Zone and Merchandiser, not the period.','عدد الزيارات في اليوم، آخر 30 يومًا. يتبع المدينة والمنطقة والمسوّق، وليس الفترة.')}</p></div><button class="btn" data-tt="daily" aria-pressed="false">${ic('table',20)}<span>${L('View as table','عرض كجدول')}</span></button></div>
+   ${STATE==='empty'?emptyBox(L('No visits or plan for this selection','لا زيارات أو خطة لهذا الاختيار'),L('Check the zone or merchandiser filter, or the daily plan source.','تحقق من المنطقة أو المسوّق أو مصدر الخطة اليومية.')):`
+   <div class="head"><div class="big"><bdi>${d.D}</bdi> <small>${RTL?'من <bdi>'+d.P+'</bdi> زيارة اليوم':'of '+d.P+' visits today'}</small></div><span class="pillp ${pct>=90?'p-ok':'p-warn'}">${ic(pct>=90?'circle-check':'clock',20)}${pct}% ${L('of plan','من الخطة')}</span></div>
+   <div class="prog"><div class="bar" role="img" aria-label="${pct}% ${L('of today plan; target 90%','من خطة اليوم؛ الهدف 90%')}"><i class="f-wine" style="width:${Math.min(100,pct)}%"></i><b class="mk" style="inset-inline-start:${TARGET*100}%"></b></div><div class="lab"><span>${L(`${toT} more visits to reach the 90% target (${d.tgt})`,`<bdi>${toT}</bdi> زيارة إضافية للوصول إلى الهدف 90% (<bdi>${d.tgt}</bdi>)`)}</span><span>${L('Target 90%','الهدف 90%')}</span></div></div>
+   <div class="legend" aria-hidden="false"><span><i class="sw" style="background:#881023"></i>${L('Visits done','زيارات منجزة')}</span><span><i class="sw" style="background:#f6e3e7;border:2px dashed #881023"></i>${L('Below target','دون الهدف')}</span><span><i class="sw" style="background:#e6b103;border:2px solid #252525"></i>${L('Today so far','اليوم حتى الآن')}</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,#f6eeee 0 3px,#8b7d7d 3px 5px);border:1px dashed #8b7d7d"></i>${L('Friday, no plan','الجمعة، بلا خطة')}</span><span><i class="sw" style="height:3px;background:#252525"></i>${L('Daily plan','الخطة اليومية')}</span></div>
+   <div class="chart" id="cd" tabindex="0" role="group" aria-label="${esc(sumTxt)} ${L('Use left and right arrow keys to read each day.','استخدم أسهم اليمين واليسار لقراءة كل يوم.')}"></div>
+   <div class="vwrap" id="td" hidden tabindex="0"><table class="dt"><caption class="sr">${L('Daily visits, last 30 days','الزيارات اليومية لآخر 30 يومًا')}</caption><thead><tr><th scope="col">${L('Day','اليوم')}</th><th scope="col">${L('Done','المنجز')}</th><th scope="col">${L('Plan','الخطة')}</th><th scope="col">${L('% of plan','% من الخطة')}</th></tr></thead><tbody>${[...d.items].reverse().map(x=>`<tr><td>${fm(x.d)}${x.today?' · '+L('today','اليوم'):''}${x.fri?' · '+L('Friday','الجمعة'):''}</td><td><bdi>${x.v}</bdi></td><td><bdi>${x.plan||'—'}</bdi></td><td>${x.plan?Math.round(x.v/x.plan*100)+'%':'—'}</td></tr>`).join('')}</tbody></table></div>
+   <div class="foot"><div><span>${L('Average per working day','المتوسط لكل يوم عمل')}</span><b><bdi>${d.avgDay.toFixed(1)}</bdi></b></div><div><span>${L('Best day','أفضل يوم')}</span><b><bdi>${d.best.v}</bdi> <small>${fd(d.best.d,{day:'numeric',month:'short'})}</small></b></div><div><span>${L('Days below target','أيام دون الهدف')}</span><b><bdi>${d.below}</bdi> <small>${RTL?'من <bdi>'+d.belowOf+'</bdi>':'of '+d.belowOf}</small></b></div></div>`}</article>`}
+
+function monthlyCard(d){
+  const dec=d.dec, pct=dec.plan?Math.round(dec.v/dec.plan*100):0;
+  const projPct=dec.plan?Math.round(d.proj/dec.plan*100):0, gap=d.doneSum-d.planToDate, short=dec.plan-d.proj;
+  const lastDay=fd(new Date(2026,11,31),{day:'numeric',month:'long'});
+  const sumTxt=L(`Monthly visits, January to December 2026. December so far ${dec.v} of ${dec.plan} planned (${pct}%). On pace for ${d.proj} by 31 December, ${Math.abs(short)} ${short>0?'short of':'above'} plan.`,`الزيارات الشهرية من يناير إلى ديسمبر 2026. ديسمبر حتى الآن ${dec.v} من ${dec.plan} (${pct}%). على المسار لبلوغ ${d.proj} بنهاية 31 ديسمبر.`);
+  const mn=x=>fd(x,{month:'short'});
+  return `<article class="card" id="monthly" aria-labelledby="mh"><div class="h"><span class="tile t-gold">${ic('chart-column',ICS+2)}</span><div class="grow"><h2 id="mh">${L('Monthly visits','الزيارات الشهرية')}</h2><p class="sub">${L('Visits per month, last 12 months. Number above a bar = visits done. Follows City, Zone and Merchandiser, not the period.','عدد الزيارات في الشهر، آخر 12 شهرًا. الرقم فوق العمود = الزيارات المنجزة. يتبع المدينة والمنطقة والمسوّق، وليس الفترة.')}</p></div><button class="btn" data-tt="monthly" aria-pressed="false">${ic('table',20)}<span>${L('View as table','عرض كجدول')}</span></button></div>
+   ${STATE==='empty'?emptyBox(L('No monthly plan set for this selection','لا توجد خطة شهرية لهذا الاختيار'),L('Ask an admin to add the plan for these zones.','اطلب من المسؤول إضافة الخطة لهذه المناطق.')):`
+   <div class="head"><div class="big"><bdi>${nf(dec.v)}</bdi> <small>${RTL?'من <bdi>'+nf(dec.plan)+'</bdi> زيارة في ديسمبر':'of '+nf(dec.plan)+' visits in December'}</small></div><span class="pillp ${gap>=0?'p-ok':projPct<80?'p-bad':'p-warn'}">${ic(gap>=0?'arrow-up':'arrow-down',20)}${L(gap>=0?`Ahead by ${gap} visits`:`Behind by ${-gap} visits`,gap>=0?`متقدم بـ <bdi>${gap}</bdi> زيارة`:`متأخر بـ <bdi>${-gap}</bdi> زيارة`)}</span></div>
+   <div class="prog"><div class="bar" role="img" aria-label="${pct}%"><i class="f-wine" style="width:${Math.min(100,pct)}%"></i><b class="mk" style="inset-inline-start:${Math.min(100,d.proj/dec.plan*100)}%"></b></div><div class="lab"><span>${L(`On pace for ${nf(d.proj)} by ${lastDay} (${projPct}% of plan, ${nf(Math.abs(short))} ${short>0?'short':'over'})`,`على المسار لبلوغ ${nf(d.proj)} بحلول ${lastDay} (${projPct}% من الخطة)`)}</span><span>${L('Marker = projected','العلامة = المتوقع')}</span></div></div>
+   <div class="legend"><span><i class="sw" style="background:#881023"></i>${L('Visits done (number above bar)','زيارات منجزة (الرقم فوق العمود)')}</span><span><i class="sw" style="background:#e6b103;border:2px solid #252525"></i>${L('December so far','ديسمبر حتى الآن')}</span><span><i class="sw" style="border:2px dashed #7a5600"></i>${L('Projected finish','النهاية المتوقعة')}</span><span><i class="sw" style="height:3px;background:#252525"></i>${L('Monthly plan (tick)','الخطة الشهرية (علامة)')}</span></div>
+   <div class="chart" id="cm" tabindex="0" role="group" aria-label="${esc(sumTxt)} ${L('Use left and right arrow keys to read each month.','استخدم أسهم اليمين واليسار لقراءة كل شهر.')}"></div>
+   <div class="vwrap" id="tm" hidden tabindex="0"><table class="dt"><caption class="sr">${L('Monthly visits 2026','الزيارات الشهرية 2026')}</caption><thead><tr><th scope="col">${L('Month','الشهر')}</th><th scope="col">${L('Done','المنجز')}</th><th scope="col">${L('Plan','الخطة')}</th><th scope="col">${L('% of plan','% من الخطة')}</th></tr></thead><tbody>${[...d.months].reverse().map(x=>`<tr><td>${fd(x.d,{month:'long'})}${x.cur?' · '+L('so far','حتى الآن'):''}</td><td><bdi>${nf(x.v)}</bdi></td><td><bdi>${nf(x.plan)}</bdi></td><td>${Math.round(x.v/x.plan*100)}%</td></tr>`).join('')}</tbody></table></div>
+   <div class="foot"><div><span>${L('Vs same point last month','مقارنة بنفس النقطة الشهر الماضي')}</span><b><bdi>${nf(d.doneSum)}</bdi> <small>${L('vs','مقابل')} <bdi>${nf(d.nov15)}</bdi> <bdi dir="ltr">(1–5)</bdi></small></b></div><div><span>${L('Per working day','لكل يوم عمل')}</span><b><bdi>${d.pwd.toFixed(1)}</bdi> <small>${L('vs','مقابل')} <bdi>${d.nov15pwd.toFixed(1)}</bdi></small></b></div><div><span>${L('Working days left','أيام العمل المتبقية')}</span><b><bdi>${dec.wd-d.doneDays-1}</bdi> <small>${L('after today','بعد اليوم')}</small></b></div></div>`}</article>`}
+function emptyBox(t,s){return `<div class="state">${ic('calendar',32)}<h3>${t}</h3><p>${s}</p><button class="btn" id="reset2">${L('Reset filters','إعادة ضبط')}</button></div>`}
+
+function mapSvg(){return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+ <rect width="100" height="100" fill="#f1eae6"/>
+ <path d="M0 0H27C24 12 31 20 25 32C20 41 26 49 22 58C17 68 22 82 14 100H0Z" fill="#dfe5e8"/>
+ <path d="M27 0C24 12 31 20 25 32C20 41 26 49 22 58C17 68 22 82 14 100" fill="none" stroke="#c9d1d5" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+ <path d="M28 34L52 28 78 36 100 30V52L80 58 56 54 30 62Z" fill="#f6e3e7" stroke="#e6c3ca" stroke-width="1" vector-effect="non-scaling-stroke"/>
+ <path d="M24 62L58 66 82 78 100 76V100H12Z" fill="#fcefc7" stroke="#ecd48a" stroke-width="1" vector-effect="non-scaling-stroke"/>
+ <path d="M30 0L40 18 52 30 54 52 60 80 66 100" fill="none" stroke="#fff" stroke-width="7" vector-effect="non-scaling-stroke"/>
+ <path d="M26 44L50 46 76 40 100 46" fill="none" stroke="#fff" stroke-width="5" vector-effect="non-scaling-stroke"/>
+ <path d="M24 70L52 72 80 84 100 88" fill="none" stroke="#fff" stroke-width="5" vector-effect="non-scaling-stroke"/>
+ <path d="M64 0L68 24 72 46 76 70 82 100" fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/>
+</svg>`}
+function liveRow(d){
+  const s=d.s;const cnt=k=>s.filter(m=>m.st===k).length;
+  const onmap=s.filter(m=>m.st!=='notin');const noMap=s.filter(m=>m.st==='notin');
+  const pins=onmap.map(m=>{const side=m.x>55?'l':'r';const I={atshop:'store',moving:'navigation',idle:'clock',out:'log-out'}[m.st];
+    return `<div class="pin" style="left:${m.x}%;top:${m.y}%"><span class="pt c-${m.st}">${ic(I,ICS+2)}</span><span class="lb ${side}" data-side="${side}"><span><bdi>${esc(mName(m).split(' ')[0])}</bdi> · ${m.stShort}</span></span></div>`}).join('');
+  const rows=s.map(m=>`<li data-n="${esc(mName(m).toLowerCase())}"><div class="l1"><span class="av">${esc(initials(m))}</span><span class="nm">${esc(mName(m))}</span>${pillS(m.st,m.stText)}</div>
+    <div class="l2">${m.shopCode?`<span>${L('Last shop','آخر متجر')}:</span><span class="shop ar" lang="ar" dir="rtl">${m.shop}</span><bdi>${m.shopCode}</bdi>`:`<span>${L('No check-in yet','لا تسجيل حضور بعد')}</span>`}</div>
+    ${m.gps?`<div class="gps">${ic('triangle-alert',ICS)}${m.gps}</div>`:''}
+    <div class="l2"><a href="#" onclick="wip();return false">${m.cout?L('See day summary','عرض ملخص اليوم'):m.st==='notin'?L('Call','اتصال'):L('Open on map','فتح على الخريطة')}<span class="flip">${ic('chevron-right',20)}</span></a></div></li>`).join('');
+  const mapCard=`<article class="card"><div class="h"><span class="tile t-info">${ic('map-pinned',ICS+2)}</span><div class="grow"><h2>${L('Live map','الخريطة المباشرة')}</h2><p class="sub">${L('Last known location of each merchandiser','آخر موقع معروف لكل مسوّق')}</p></div></div>
+   <div class="mapbox" id="map" role="group" aria-label="${L('Map of Jeddah with merchandiser locations','خريطة جدة بمواقع المسوّقين')}">${mapSvg()}
+    <span class="badge-now"><span class="dot" style="color:var(--ok)"></span>${L('Just now · 15:47','الآن · 15:47')}</span>
+    <span class="maplab" style="left:3%;top:90%">${L('Red Sea','البحر الأحمر')}</span>
+    ${pins}
+    </div><div class="mapleg" aria-label="${L('Legend','دليل الألوان')}">${['atshop','moving','idle','notin','out'].map(k=>pillS(k,STN[k])).join('')}</div>
+   ${noMap.length?`<p class="tnote">${ic('circle-minus',20)}<span>${L(`${noMap.length} not on the map: ${noMap.map(mName).join(', ')} has not checked in.`,`${noMap.length} غير ظاهر على الخريطة: ${noMap.map(mName).join('، ')} لم يسجّل الحضور.`)}</span></p>`:''}</article>`;
+  const rightCard=`<article class="card rnwrap"><div class="h"><span class="tile t-wine">${ic('users',ICS+2)}</span><div class="grow"><h2>${L('Right now','الآن')}</h2><p class="sub">${L(`${s.length} merchandisers · same colours as the map`,`${s.length} مسوّقين · الألوان نفسها كالخريطة`)}</p></div></div>
+   <div class="counts">${['atshop','moving','idle','notin','out'].map(k=>pillS(k,cnt(k)+' '+STN[k])).join('')}</div>
+   <label class="srch"><span class="sr">${L('Find merchandiser','ابحث عن مسوّق')}</span>${ic('search',20)}<input id="rnq" type="search" placeholder="${L('Find merchandiser','ابحث عن مسوّق')}"></label>
+   <ul class="rn" id="rn">${rows}</ul></article>`;
+  return TV?mapCard:`<section class="sec live-row" aria-label="${L('Live operations','العمليات المباشرة')}">${mapCard}${rightCard}</section>`}
+
+const COLS=[['name',L('Merchandiser','المسوّق')],['status',L('Status','الحالة')],['visits',L('Visits','الزيارات')],['shift',L('Shift','الدوام')],['avg',L('Time per shop','الوقت لكل متجر')],['posters',L('Posters','الملصقات')],['km',L('Distance','المسافة')]];
+function tableCard(d){
+  const k=kMult();const allRows=ROWS===12?[...d.s,...MX.filter(m=>(FIL.zone==='all'||m.zone===FIL.zone)&&FIL.m==='all')]:d.s;
+  let rows=allRows.map(m=>({m,plan:Math.round(m.plan*k),done:Math.round(m.done*k),missed:Math.round(m.missed*k)}));
+  const key={name:r=>mName(r.m),status:r=>['idle','notin','atshop','moving','out'].indexOf(r.m.st),visits:r=>r.plan?r.done/r.plan:0,shift:r=>r.m.cin?toMin(r.m.cin):9999,avg:r=>r.m.avg||0,posters:r=>r.m.pn?r.m.pw/r.m.pn:0,km:r=>r.m.km}[FIL.sort];
+  rows.sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*FIL.dir});
+  if(FIL.q)rows=rows.filter(r=>mName(r.m).toLowerCase().includes(FIL.q.toLowerCase()));
+  const body=STATE==='empty'?'':rows.map(r=>{const m=r.m,pct=r.plan?r.done/r.plan*100:0;
+   const fill=m.st==='out'&&r.missed?'f-gold':pct>=90?'f-ok':'f-wine';
+   return `<tr data-id="${m.id}" tabindex="0" aria-label="${esc(mName(m))}">
+   <td class="c-who"><div class="who"><b class="nm">${esc(mName(m))}</b><span>${ZONES[m.zone][0]}</span>${m.share?`<span>${m.share}</span>`:''}</div></td>
+   <td class="c-status">${pillS(m.st,m.stText)}<span class="sub">${m.shopCode?L(`Last ${m.shopCode} · left ${m.left}`,`آخر ${m.shopCode} · غادر ${m.left}`):L('No check-in yet','لا تسجيل حضور بعد')}</span></td>
+   <td class="c-vis"><div class="vb"><div class="t">${fr(r.done,r.plan)}<span>${r.missed?L(`${r.missed} missed`,`<bdi>${r.missed}</bdi> فائتة`):'<bdi>'+Math.round(pct)+'%</bdi>'}</span></div><div class="bar" role="img" aria-label="${Math.round(pct)}% ${L('of plan, target 90%','من الخطة، الهدف 90%')}"><i class="${fill}" style="width:${Math.min(100,pct)}%"></i><b class="mk" style="inset-inline-start:90%"></b></div></div></td>
+   <td class="num" data-l="${L('Shift','الدوام')}">${m.cin?`<bdi dir="ltr">${m.cin} – ${m.cout||L('now','الآن')}</bdi><span class="sub">${m.hours}</span>`:'—'}</td>
+   <td class="num col-x" data-l="${L('Time per shop','الوقت لكل متجر')}">${m.avg?`<bdi>${m.avg}</bdi> `+L('min','د'):'—'}</td>
+   <td class="num" data-l="${L('Posters','الملصقات')}">${m.pn?`${fr(m.pw,m.pn)}<span class="sub" ${m.p0>2?'style="color:var(--bad);font-weight:600"':''}>${L(`${m.p0} with none`,`<bdi>${m.p0}</bdi> بدون`)}</span>`:'—'}</td>
+   <td class="num col-x" data-l="${L('Distance','المسافة')}">${m.km?`<bdi>${m.km}</bdi> `+L('km','كم'):'—'}</td>
+   <td class="go flip">${ic('chevron-right',20)}</td></tr>`}).join('');
+  const th=COLS.map(([c,t],i)=>`<th scope="col" ${FIL.sort===c?`aria-sort="${FIL.dir>0?'ascending':'descending'}"`:''} class="${[4,6].includes(i)?'col-x':''}"><button data-sort="${c}">${t}${ic(FIL.sort===c?(FIL.dir>0?'arrow-up':'arrow-down'):'chevrons-up-down',20)}</button></th>`).join('');
+  return `<section class="sec card" aria-labelledby="th2"><div class="h"><span class="tile t-wine">${ic('list-checks',ICS+2)}</span><div class="grow"><h2 id="th2">${L('By merchandiser','حسب المسوّق')}</h2><p class="sub">${L(`${PERL[FIL.period]} · select a row for the merchandiser's detail page`,`${PERL[FIL.period]} · اختر صفًا لعرض تفاصيل المسوّق`)}</p></div></div>
+  <div class="tools"><label class="srch"><span class="sr">${L('Search merchandiser','ابحث عن مسوّق')}</span>${ic('search',20)}<input id="tq" type="search" value="${esc(FIL.q)}" placeholder="${L('Search merchandiser','ابحث عن مسوّق')}"></label>
+   <label class="sel sortsel"><span class="sr">${L('Sort by','ترتيب حسب')}</span><select id="sortsel">${COLS.map(([c,t])=>`<option value="${c}" ${FIL.sort===c?'selected':''}>${L('Sort: ','ترتيب: ')}${t}</option>`).join('')}</select>${ic('chevron-down',20)}</label>
+   <span class="sub" style="color:var(--ink-2)">${L('Target line = 90% of plan','خط الهدف = 90% من الخطة')}</span></div>
+  <div class="tw"><table class="mt"><caption class="sr">${L('Merchandisers','المسوّقون')}</caption><thead><tr>${th}<th class="go" aria-label=""></th></tr></thead><tbody>${body}</tbody></table>${!body?`<div class="state">${ic('users',32)}<h3>${L('No merchandisers match','لا يوجد مسوّقون مطابقون')}</h3><p>${L('Clear the search or reset the filters.','امسح البحث أو أعد ضبط العوامل.')}</p></div>`:''}</div>
+  <p class="tnote">${ic('route',20)}<span>${L('Merchandisers who share a car and route are each credited with the route visits, so rows can add up to more than the totals.','المسوّقون الذين يتشاركون سيارة ومسارًا يُحتسب لكل منهم زيارات المسار، لذا قد تزيد مجاميع الصفوف عن الإجمالي.')}</span></p></section>`}
+
+function skeleton(){const b=(h,w='100%',c='')=>`<span class="sk ${c}" style="height:${h}px;width:${w}"></span>`;
+  return `<div class="sec kpis" aria-busy="true">${[1,2,3,4,5].map(()=>`<div class="kpi">${b(40,'70%')}${b(36,'50%')}${b(10)}${b(18,'80%')}</div>`).join('')}</div>
+  <div class="sec two">${[1,2].map(()=>`<div class="card" style="display:grid;gap:14px">${b(28,'40%')}${b(56,'35%')}${b(10)}${b(220)}${b(40)}</div>`).join('')}</div>
+  <div class="sec live-row"><div class="card">${b(28,'30%')}<div style="height:12px"></div>${b(380)}</div><div class="card" style="display:grid;gap:14px">${b(28,'30%')}${b(44)}${b(80)}${b(80)}${b(80)}</div></div>
+  <div class="sec card" style="display:grid;gap:14px">${b(28,'30%')}${b(48)}${b(60)}${b(60)}${b(60)}</div><p class="sr" role="status">${L('Loading dashboard','جارٍ تحميل اللوحة')}</p>`}
+
+function render(){
+  appbar();
+  const root=q('#root');
+  let h=titleRow();
+  if(STATE==='loading'){root.innerHTML=h+filterBar()+skeleton();wire();return}
+  const d=derive();
+  if(STATE==='error')h+=`<div class="banner" role="alert">${ic('triangle-alert',24)}<span>${L("Live data couldn't be loaded. Showing nothing rather than stale numbers.",'تعذّر تحميل البيانات المباشرة. لا نعرض أرقامًا قديمة.')}</span><button class="btn" id="retry">${ic('refresh-cw',20)}${L('Try again','حاول مرة أخرى')}</button></div>`;
+  h+=filterBar();
+  if(STATE==='error'){h+=`<div class="sec card"><div class="state">${ic('triangle-alert',32)}<h3>${L('We could not reach the visits service','تعذّر الوصول إلى خدمة الزيارات')}</h3><p>${L('Check the connection and try again. Error code LD-503.','تحقق من الاتصال وحاول مجددًا. رمز الخطأ LD-503.')}</p><button class="btn gold" id="retry2">${ic('refresh-cw',20)}${L('Try again','حاول مرة أخرى')}</button></div></div>`;root.innerHTML=h;wire();return}
+  if(STATE==='empty'){
+    h+=`<section class="sec kpis">${[['users',L('On duty now','على رأس العمل')],['clock',L('Shift start','بدء الدوام')],['triangle-alert',L('Missed visits','زيارات فائتة')],['timer',L('Time per shop','الوقت لكل متجر')],['image',L('Posters (2+)','ملصقات (2+)')]].map(([i,t])=>`<div class="kpi"><div class="top"><span class="tile t-na">${ic(i,ICS+2)}</span><span>${t}</span></div><div class="val">—</div><div class="note">${L('No data yet','لا بيانات بعد')}</div></div>`).join('')}</section>`;
+    h+=`<div class="sec two">${dailyCard(d)}${monthlyCard(d)}</div><div class="sec card"><div class="state">${ic('map-pinned',32)}<h3>${L('Nobody is on shift','لا أحد على رأس العمل')}</h3><p>${L('The map and the merchandiser table fill in when the first check-in arrives.','تمتلئ الخريطة وجدول المسوّقين عند وصول أول تسجيل حضور.')}</p></div></div>`;
+    root.innerHTML=h;wire();return}
+  h+=kpiStrip(d)+(TV?`<div class="sec tv3">${dailyCard(d)}${monthlyCard(d)}${liveRow(d)}</div>`:`<div class="sec two">${dailyCard(d)}${monthlyCard(d)}</div>`+liveRow(d))+tableCard(d)+`<p class="demo">${L('Illustrative data','بيانات توضيحية')}</p>`;
+  root.innerHTML=h;wire();drawCharts(d);fitLabels();if(!window._fl){window._fl=1;addEventListener('resize',fitLabels)}
+}
+function drawCharts(d){
+  const cd=q('#cd'),cm=q('#cm');if(!cd)return;
+  const fmt=x=>fd(x,{weekday:'short',day:'numeric',month:'short'});
+  const items0=d.items.map((x,i)=>({...x,below:!x.fri&&!x.today&&x.v<d.tgt,tick:x.today?L('Today','اليوم'):fd(x.d,{day:'numeric',month:'short'}),i}));
+  const dsub=q('#dsub');
+  const items=items0;const nice=(m,st)=>{const a=[];for(let v=0;v<=m;v+=st)a.push(v);return a};const mx=Math.max(d.P,...items.map(x=>x.v));const tk=nice(mx*1.04,mx>150?50:mx>60?20:10);
+  const step=()=>cd.clientWidth<520?7:cd.clientWidth<760?7:5;
+  const nar=()=>cd.clientWidth<480;
+  const o={items,h:TV?168:268,unit:L('Visits','زيارات'),anchorEnd:true,max:d.P,ticks:tk,planMark:'line',hatch:6,step:7,target:d.tgt,targetLabel:L('Target '+d.tgt,'الهدف '+d.tgt),aria:L('Daily visits bar chart','مخطط الزيارات اليومية'),
+   tip:it=>`<b>${fmt(it.d)}${it.today?' · '+L('today so far','اليوم حتى الآن'):''}</b>${it.fri?L('Friday · weekend, no plan','الجمعة · عطلة، بلا خطة'):`${RTL?'<bdi>'+it.v+'</bdi> من <bdi>'+it.plan+'</bdi>':it.v+' of '+it.plan} · <bdi>${Math.round(it.v/it.plan*100)}%</bdi>${it.below?'<br>'+L('Below the 90% target','دون هدف 90%'):''}`}`};
+  const draw=()=>{o.step=step();o.items=nar()?items0.slice(-14):items0;if(dsub&&!dsub.dataset.o)dsub.dataset.o=dsub.textContent;if(dsub)dsub.textContent=nar()?dsub.dataset.o.replace(L('last 30 days','آخر 30 يومًا'),L('last 14 days','آخر 14 يومًا')):dsub.dataset.o;chart(cd,o)};draw();let w=cd.clientWidth;new ResizeObserver(()=>{if(cd.clientWidth!==w){w=cd.clientWidth;draw()}}).observe(cd);
+  const dec=d.dec;
+  const mitems=d.months.map(m=>({...m,tick:new Intl.DateTimeFormat(RTL?LOC:'en-US',{month:'short'}).format(m.d),plan:m.plan,proj:m.cur?d.proj:0}));
+  const mmx=Math.max(...mitems.map(m=>Math.max(m.v,m.plan,m.proj)));
+  const fmtK=v=>v>=1000?(v/1000).toFixed(1).replace('.0','')+'k':String(v);
+  const mo={items:mitems,h:TV?168:286,unit:L('Visits','زيارات'),max:mmx,ticks:nice(mmx*1.04,mmx>1500?500:mmx>600?200:100),planMark:'tick',labels:true,fmt:fmtK,maxBar:44,fill:.6,step:1,aria:L('Monthly visits bar chart','مخطط الزيارات الشهرية'),
+   tip:it=>`<b>${fd(it.d,{month:'long',year:'numeric'})}${it.cur?' · '+L('so far','حتى الآن'):''}</b>${L('Visits done ','الزيارات المنجزة ')}<bdi>${nf(it.v)}</bdi> · ${L('plan ','الخطة ')}<bdi>${nf(it.plan)}</bdi> (<bdi>${Math.round(it.v/it.plan*100)}%</bdi>)${it.cur?'<br>'+L('On pace for ','المتوقع ')+'<bdi>'+nf(it.proj)+'</bdi>':''}`};
+  const drawM=()=>{mo.step=(cm.clientWidth-60)/12<(RTL?64:46)?2:1;chart(cm,mo)};drawM();let w2=cm.clientWidth;new ResizeObserver(()=>{if(cm.clientWidth!==w2){w2=cm.clientWidth;drawM()}}).observe(cm);
+}
+function fitLabels(){
+  const mb=q('#map');if(!mb)return;const W=mb.clientWidth,H=mb.clientHeight;
+  qa('.pin',mb).forEach(pin=>{const lb=q('.lb',pin);if(!lb)return;lb.classList.remove('b','l','r');lb.style.left=lb.style.right='';
+    const px=pin.offsetLeft,py=pin.offsetTop,w=lb.offsetWidth,pref=lb.dataset.side;
+    const fitsR=px+30+w<=W-6, fitsL=px-30-w>=6;
+    if(pref==='r'&&fitsR||pref==='l'&&!fitsL&&fitsR)lb.classList.add('r');
+    else if(fitsL)lb.classList.add('l');
+    else if(fitsR)lb.classList.add('r');
+    else{lb.classList.add('b');const lx=Math.max(6-px,Math.min(W-6-w-px,-w/2));lb.style.left=lx+'px'}});
+}
+function wire(){
+  qa('[data-per]').forEach(b=>b.onclick=()=>{FIL.period=b.dataset.per;render();q(`[data-per="${FIL.period}"]`)?.focus()});
+  const on=(id,fn)=>{const e=q(id);if(e)e.onchange=fn};
+  on('#zone',e=>{FIL.zone=e.target.value;render();q('#zone')?.focus()});on('#mer',e=>{FIL.m=e.target.value;render();q('#mer')?.focus()});
+  on('#from',e=>{FIL.from=e.target.value;render()});on('#to',e=>{FIL.to=e.target.value;render()});
+  const reset=()=>{Object.assign(FIL,{period:'today',zone:'all',m:'all',q:''});render()};
+  ['#reset','#reset2'].forEach(s=>{const e=q(s);if(e)e.onclick=reset});
+  qa('[data-rm]').forEach(b=>b.onclick=()=>{const k=b.dataset.rm;FIL[k]=k==='period'?'today':'all';render()});
+  qa('[data-sort]').forEach(b=>b.onclick=()=>{const c=b.dataset.sort;if(FIL.sort===c)FIL.dir*=-1;else{FIL.sort=c;FIL.dir=1}render();q(`[data-sort="${c}"]`)?.focus()});
+  const ss=q('#sortsel');if(ss)ss.onchange=e=>{FIL.sort=e.target.value;FIL.dir=1;render()};
+  const tq=q('#tq');if(tq)tq.oninput=e=>{FIL.q=e.target.value;const p=e.target.selectionStart;render();const n=q('#tq');n.focus();n.setSelectionRange(p,p)};
+  qa('.mt tbody tr').forEach(r=>{r.onclick=wip;r.onkeydown=e=>{if(e.key==='Enter')wip()}});
+  const rq=q('#rnq');if(rq)rq.oninput=e=>qa('#rn li').forEach(li=>li.hidden=!li.dataset.n.includes(e.target.value.toLowerCase()));
+  qa('[data-tt]').forEach(b=>b.onclick=()=>{const id=b.dataset.tt==='daily'?['cd','td','legend']:['cm','tm'];const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+    q('#'+id[0]).hidden=on;q('#'+id[1]).hidden=!on;b.querySelector('span').textContent=on?L('View as chart','عرض كمخطط'):L('View as table','عرض كجدول');if(!on)window.dispatchEvent(new Event('resize'))});
+  ['#retry','#retry2'].forEach(s=>{const e=q(s);if(e)e.onclick=()=>{const u=new URLSearchParams(location.search);u.delete('state');location.search=u.toString()}});
+  const rf=q('#refresh');if(rf)rf.onclick=()=>toast(L('Data refreshed 15:47','تم تحديث البيانات 15:47'));
+}
+if(DEV){const dv=q('#dev');dv.hidden=false;dv.innerHTML=['default','loading','empty','error'].map(s=>`<button aria-pressed="${s===STATE}" data-s="${s}">${s}</button>`).join('')+['en','ar'].map(s=>`<button aria-pressed="${s===LANG}" data-l="${s}">${s}</button>`).join('');
+ qa('button',dv).forEach(b=>b.onclick=()=>{const u=new URLSearchParams(location.search);if(b.dataset.s){b.dataset.s==='default'?u.delete('state'):u.set('state',b.dataset.s)}else u.set('lang',b.dataset.l);location.search=u.toString()})}
+render();
+</script>
+</body>
+</html>
