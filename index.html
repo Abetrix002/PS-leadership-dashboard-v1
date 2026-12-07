@@ -13,19 +13,21 @@
   --ok:#0b6b3a; --ok-t:#e1f3e8; --warn:#7a5600; --warn-t:#fcefc7; --bad:#a7162b; --bad-t:#fde4e8; --info:#1a4fa0; --info-t:#e3edfb; --neu:#5a5353; --neu-t:#eee8e8;
   --wine-t:#f6e3e7;
   --f:"Space Grotesk","Noto Sans Arabic",system-ui,sans-serif;
-  --t-meta:14px; --t-body:16px; --t-head:20px; --t-title:32px; --t-val:32px; --t-big:56px; --gap:20px; --pad:24px;
+  --t-meta:14px; --t-body:16px; --t-head:20px; --t-title:32px; --t-val:28px; --t-big:44px; --t-hero:56px; --gap:24px; --pad:24px;
+  --r:16px; --ring:#881023; --wine-2:#a5303f; --track:#5c0b18; --ink-soft:#f6e3e7; --unit-on-wine:#f2cdd4; --ease:180ms ease-out;
 }
-.tv{--t-meta:18px;--t-body:20px;--t-head:26px;--t-title:36px;--t-val:40px;--t-big:60px;--gap:16px;--pad:16px}
+.tv{--t-meta:18px;--t-body:20px;--t-head:26px;--t-title:36px;--t-val:40px;--t-big:60px;--t-hero:64px;--gap:16px;--pad:16px}
 .tv .kpi .note,.tv #refresh,.tv .prog .lab span:last-child,.tv .legend span:nth-child(n+4),.tv .kpi .top .tile{display:none}
 .tv .prog .lab{margin-top:4px}.tv .appbar-in{padding:6px 40px}.tv .title{padding:8px 0 8px}.tv .live,.tv .btn{min-height:48px}
 .tv .tile{width:40px;height:40px}.tv .kpi{padding:10px 16px;gap:4px}.tv .head{margin-top:0}.tv .legend{margin:6px 0 2px}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:var(--f);font-size:var(--t-body);line-height:1.45;color:var(--ink);background:var(--bg)}
+body{font-family:var(--f);font-size:var(--t-body);line-height:1.45;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid #1a5fd0;outline-offset:2px;border-radius:6px}
-.appbar :focus-visible{outline-color:#fff}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px;border-radius:6px}
+.appbar :focus-visible,.hero :focus-visible{outline-color:var(--gold)}
+html{scroll-padding-top:16px}
 bdi,.nm{unicode-bidi:isolate}
 .ar{font-family:"Noto Sans Arabic",var(--f)}
 .i{flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -123,7 +125,7 @@ bdi,.nm{unicode-bidi:isolate}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .sw{width:16px;height:14px;border-radius:3px;display:inline-block;flex:none}
 .chart{position:relative;outline-offset:4px}
-.chart svg{display:block;width:100%}
+.chart svg{display:block;width:auto;max-width:none}
 .chart .tip{position:absolute;z-index:5;pointer-events:none;background:#fff;border:1px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:var(--t-meta);line-height:1.35;white-space:nowrap}
 .chart .tip b{display:block;font-size:var(--t-body)}
 .chart[hidden]{display:none}
@@ -209,12 +211,112 @@ table.mt{width:100%;border-collapse:separate;border-spacing:0}
 .dev button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 14px;min-height:40px;font-size:14px}
 .dev button[aria-pressed=true]{background:var(--ink);color:#fff}
 
+/* ===== v2 visual layer ===== */
+.card,.filters,.kpi{border-radius:var(--r)}
+.tile{border-radius:12px}
+.h .tile{width:40px;height:40px}
+.h{margin-bottom:16px}
+.h h2{font-size:var(--t-head);font-weight:600}
+.filters{padding:12px 16px;gap:8px}
+.chips{min-height:24px}
+.title{padding:24px 0}
+.title h1{letter-spacing:0}
+/* hero: first read */
+.hero{background:var(--wine);color:#fff;border-radius:var(--r);padding:10px 32px 12px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,5fr);column-gap:0;border:1px solid var(--wine-dark)}
+.hero-top{grid-column:1/-1;margin-bottom:4px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hero .fixed{color:var(--ink-soft);font-size:var(--t-meta);white-space:nowrap}
+.hero h2{font-size:var(--t-head);font-weight:600;color:#fff;display:flex;gap:8px;align-items:center}
+.hero h2::before{content:"";width:8px;height:22px;border-radius:2px;background:var(--gold);display:inline-block}
+.hp{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:0 32px;border-inline-start:1px solid var(--wine-2);min-width:0}
+.hero-top+.hp{border-inline-start:0;padding-inline-start:0}
+.hp:last-child{padding-inline-end:0}
+.hl{display:flex;gap:8px;align-items:center;color:var(--ink-soft);font-weight:500}
+.hl .i{color:var(--gold)}
+.hv{font-size:var(--t-hero);line-height:1;font-weight:700;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hv small{font-size:var(--t-head);font-weight:400;color:var(--unit-on-wine)}
+.hbar{height:10px;border-radius:99px;background:var(--track);position:relative;width:100%;margin-top:4px;margin-bottom:2px}
+.hbar i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:99px;background:var(--gold)}
+.hbar b{position:absolute;top:-5px;bottom:-5px;width:3px;background:#fff;border-radius:2px;margin-inline-start:-1px}
+.hn2{color:var(--ink-soft);font-size:var(--t-meta)}
+.alist{list-style:none;padding:0;display:grid;gap:4px;width:100%;margin-top:2px}
+.alist li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:26px}.alist .spill{min-height:26px}
+.alist .hn{font-weight:600;font-size:var(--t-body)}
+.alist .more{color:var(--ink-soft);font-size:var(--t-meta);justify-content:flex-start}
+.pillp{font-weight:600}
+/* supporting KPIs: lighter weight, status edge */
+.kpis{gap:16px}
+.kpi{padding:16px 16px 16px 20px;gap:8px;overflow:hidden;transition:border-color var(--ease),background-color var(--ease)}
+[dir=rtl] .kpi{padding:16px 20px 16px 16px}
+.kpi::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:var(--line)}
+.kpi.k-ok::before{background:var(--ok)}.kpi.k-warn::before,.kpi.k-gold::before{background:#7a5600}.kpi.k-bad::before{background:var(--bad)}.kpi.k-wine::before{background:var(--wine)}
+.kpi .val{flex-wrap:wrap;column-gap:6px;row-gap:0}
+.two .h{align-items:flex-start;gap:12px}.two .h .btn{padding-inline:12px}@media (min-width:1366px){.two .h .sub{white-space:nowrap}}
+.kpi .top .tile{width:36px;height:36px;border-radius:10px}
+.kpi .top{font-weight:500}
+.kpi .val{font-weight:600}
+.kpi .val small,.big small{font-weight:400}
+.kpi{grid-template-columns:minmax(0,1fr) 72px;grid-template-areas:"top top" "val spark" "note note" "dl dl";column-gap:8px;row-gap:6px;align-content:start}
+.kpi .top{grid-area:top}.kpi .val{grid-area:val;align-self:end;flex-wrap:nowrap;white-space:nowrap;min-height:30px}.kpi .spark{grid-area:spark;justify-self:end;align-self:end;width:72px;height:30px}
+.kpi .note{grid-area:note;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:21px}.kpi .dl{grid-area:dl;min-width:0}.kpi .delta{white-space:nowrap;max-width:100%}
+.two .head{align-content:flex-start}
+.kpi:hover{border-color:#b9aaaa;background:var(--sand)}
+.kpi:hover .go{color:var(--wine)}
+.bar{height:8px}
+/* detail cards: align edges and baselines across the row */
+.two{align-items:stretch}
+.two>.card{display:flex;flex-direction:column}
+.two .state{flex:1;justify-content:center;align-content:center;padding:24px 16px}
+.two .legend{margin:12px 0 6px}
+.big{font-weight:600}
+.big small{font-size:var(--t-head)}
+.legend{margin:16px 0 8px;align-content:start}
+.foot b{font-variant-numeric:tabular-nums}
+.vwrap{border-radius:12px}
+.dt th{font-weight:600;color:var(--ink-2)}
+.dt tbody tr:hover td{background:var(--wine-t)}
+/* map, right now */
+.mapbox{border-radius:12px}
+.rn li{padding:16px 0}
+.rn a:hover{color:#5c0b18}
+.rn li:hover .nm{color:var(--wine)}
+/* table */
+.mt th{background:var(--sand);color:var(--ink-2)}
+.mt th button{transition:background-color var(--ease),color var(--ease)}
+.mt th button:hover{background:#efe3e3;color:var(--ink)}
+.mt th[aria-sort] button{color:var(--wine)}
+.mt td{padding:12px 16px;transition:background-color var(--ease)}
+.mt tbody tr:hover td{background:var(--wine-t)}
+.mt tbody tr:focus-visible{outline:3px solid var(--ring);outline-offset:-3px;border-radius:0}
+.mt tbody tr:focus-visible td{background:var(--wine-t)}
+.mt .who b,.vb .t{font-weight:600}
+.mt .go{transition:color var(--ease),transform var(--ease)}
+.mt tbody tr:hover .go{color:var(--wine)}
+.mt tbody tr:hover .go svg{transform:translateX(2px)}
+[dir=rtl] .mt tbody tr:hover .go svg{transform:translateX(-2px)}
+.mt .num,.vb .t,.kpi .val,.hv,.big,.foot b{font-variant-numeric:tabular-nums}
+/* controls */
+.btn,.seg button,.chip button,.sel select,.srch input{transition:background-color var(--ease),border-color var(--ease),color var(--ease)}
+.btn:hover{border-color:#b9aaaa}
+.btn.gold:hover{border-color:var(--gold-hover)}
+.seg button{cursor:pointer}
+.seg button[aria-checked=true]:hover{background:var(--wine-dark);color:#fff}
+.sel select,.srch input{cursor:pointer}.srch input{cursor:text}
+.sel select:hover,.srch input:hover{border-color:#b9aaaa}
+.btn,.seg button,.kpi,.mt tbody tr,.mt th button,a{touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
 /* TV */
+.tv .hero{padding:12px 24px 16px}.tv .hero-top,.tv .hn2,.tv .hbar{display:none}.tv .hp{gap:4px;padding:0 24px}.tv .hv{font-size:var(--t-hero);gap:12px}.tv .hl{font-size:var(--t-body)}
+.tv .hero .pillp{min-height:40px;font-size:var(--t-meta)}.tv .alist{display:flex;flex-wrap:wrap;gap:8px 16px}.tv .alist li{min-height:0;gap:8px}
+.tv .tv3 .head,.tv .tv3 .prog{display:none}
+.tv .hp{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:16px;row-gap:4px}.tv .hl{width:100%}.tv .hv{font-size:52px}
+.tv .tv3 .legend span:nth-child(n+3),.tv .num .sub,.tv .kpi .bar{display:none}
+.tv .title{min-height:0}
 .tv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .tv3>.card{display:flex;flex-direction:column;min-width:0}
 .tv .foot,.tv .h .sub,.tv .head .pillp,.tv .mapleg,.tv .tnote,.tv .h .btn{display:none}
 .tv .big small{font-size:var(--t-meta)}
-.tv .mapbox{min-height:300px}
+.tv .mapbox{min-height:200px}
 .tv .title{padding:14px 0 10px}.tv .title p{display:none}
 .tv .kpi{padding:12px 16px;gap:6px}.tv .kpi .top .tile{width:48px;height:48px}.tv .kpi .go{display:none}
 .tv .sec{margin-top:14px}
@@ -236,11 +338,13 @@ table.mt{width:100%;border-collapse:separate;border-spacing:0}
 .tv .vb{min-width:180px}
 
 @media (max-width:1100px){
+  .hero{grid-template-columns:minmax(0,1fr)}.hp{border-inline-start:0;padding:16px 0 0;margin-top:16px;border-top:1px solid var(--wine-2)}.hero-top+.hp{border-top:0;margin-top:0;padding-top:0}
   .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
   .two,.live-row{grid-template-columns:minmax(0,1fr)}
   .mapbox{min-height:420px}
 }
 @media (max-width:900px){
+  .kpi .delta{white-space:normal;align-items:flex-start}.kpi .note{white-space:normal}.kpi .val{white-space:normal}
   .mt thead{display:none}
   .mt,.mt tbody{display:block}
   .mt tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;padding:16px;border-bottom:1px solid var(--line-2)}
@@ -254,6 +358,7 @@ table.mt{width:100%;border-collapse:separate;border-spacing:0}
 }
 .sortsel{display:none}
 @media (max-width:640px){
+  .hero{padding:20px 16px 24px}.hv{font-size:44px}
   .wrap{padding:0 16px 96px}
   .appbar-in{padding:10px 16px}.appbar nav a:not(.lang){display:none}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -268,6 +373,7 @@ table.mt{width:100%;border-collapse:separate;border-spacing:0}
   .mapbox{min-height:400px}
   .tools .srch{min-width:0;flex:1 1 100%}
   .kpi .spark,.kpi .go{display:none}
+  .kpi{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "val" "note" "dl"}.kpi .note{white-space:normal}
   .kpi .top span:last-child{padding-inline-end:0}
   .h{flex-wrap:wrap}.h .grow{flex:1 1 180px}.h .btn{flex:1 1 100%}
 }
@@ -337,7 +443,7 @@ const toMin=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
 /* ---------- helpers ---------- */
 function toast(t){const e=q('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
 const wip=()=>toast(L('Opens the detail page (not part of this mock).','يفتح صفحة التفاصيل (ليست جزءًا من هذا النموذج).'));
-function spark(vals,color,w=84,h=30){const mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;const pts=vals.map((v,i)=>[(RTL?w-(i/(vals.length-1))*(w-6)-3:(i/(vals.length-1))*(w-6)+3),h-4-((v-mn)/r)*(h-8)]);
+function spark(vals,color,w=72,h=30){const mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;const pts=vals.map((v,i)=>[(RTL?w-(i/(vals.length-1))*(w-6)-3:(i/(vals.length-1))*(w-6)+3),h-4-((v-mn)/r)*(h-8)]);
  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="3.5" fill="${color}"/></svg>`}
 const pillS=(st,txt)=>{const I={atshop:'store',moving:'navigation',idle:'clock',notin:'circle-minus',out:'log-out'}[st];return `<span class="spill s-${st}">${ic(I,ICS)}${esc(txt)}</span>`};
 const STN={atshop:L('At shop','في المتجر'),moving:L('Moving','في الطريق'),idle:L('Idle 30+ min','خامل 30+ دقيقة'),notin:L('Not checked in','لم يسجّل الحضور'),out:L('Checked out','سجّل الخروج')};
@@ -383,25 +489,27 @@ function chart(host,o){
   const id='h'+(++UID);let g='';
   let ticks=o.ticks;if(ticks.length>2&&Math.abs(Y(ticks[1])-Y(ticks[0]))<(TV?34:26))ticks=ticks.filter((t,i)=>i%2===0);
   const GX=RTL?W-pr+8:pl-8, GA=RTL?'start':'end';
-  ticks.forEach(t=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(t)}" y2="${Y(t)}" stroke="#e3dcd6" stroke-width="1"/><text class="axis ytick" direction="ltr" x="${GX}" y="${Y(t)+5}" text-anchor="${GA}">${nf(t)}</text>`});
+  ticks.forEach(t=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(t)}" y2="${Y(t)}" stroke="#eadfdf" stroke-width="1"/><text class="axis ytick" direction="ltr" x="${GX}" y="${Y(t)+5}" text-anchor="${GA}">${nf(t)}</text>`});
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${pt+ih}" y2="${pt+ih}" stroke="#b9aaaa" stroke-width="1"/>`;
   g+=`<text class="axis ytitle" direction="ltr" x="${RTL?W-4:4}" y="20" text-anchor="${RTL?'end':'start'}" style="fill:#252525;font-weight:600">${esc(o.unit||'')}</text>`;
   o.items.forEach((it,i)=>{
     const x=X(i)-bw/2, y=Y(it.v), h=Math.max(it.v?2:0,pt+ih-y);
     if(it.fri){g+=`<rect x="${x}" y="${Y(mx/ (o.hatch||5))}" width="${bw}" height="${pt+ih-Y(mx/(o.hatch||5))}" fill="url(#${id})" stroke="#8b7d7d" stroke-width="1" stroke-dasharray="3 2"/>`}
     else if(it.proj){g+=`<rect x="${x+1}" y="${Y(it.proj)}" width="${bw-2}" height="${Y(it.v)-Y(it.proj)}" fill="none" stroke="#7a5600" stroke-width="2" stroke-dasharray="4 3"/><rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="#e6b103" stroke="#252525" stroke-width="2"/>`}
-    else if(it.today){g+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="#e6b103" stroke="#252525" stroke-width="2"/>`}
+    else if(it.today){g+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="#e6b103" stroke="#252525" stroke-width="2"/>`}
     else if(it.below){g+=`<rect x="${x+1}" y="${y+1}" width="${bw-2}" height="${Math.max(0,h-1)}" fill="#f6e3e7" stroke="#881023" stroke-width="2" stroke-dasharray="3 2"/>`}
-    else g+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="#881023"/>`;
-    if(it.plan&&o.planMark==='tick')g+=`<line x1="${X(i)-bw/2-3}" x2="${X(i)+bw/2+3}" y1="${Y(it.plan)}" y2="${Y(it.plan)}" stroke="#252525" stroke-width="3"/>`;
-    if(o.labels&&it.cur){g+=`<text class="axis vlab" x="${X(i)}" y="${y-10}" text-anchor="middle" style="fill:#252525;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round">${o.fmt?o.fmt(it.v):it.v}</text><text class="axis plab" x="${X(i)}" y="${Y(it.plan)-8}" text-anchor="middle">${o.fmt?o.fmt(it.plan):it.plan}</text>`}
+    else g+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="#881023"/>`;
+    if(it.plan&&o.planMark==='tick')g+=`<line x1="${X(i)-bw/2-3}" x2="${X(i)+bw/2+3}" y1="${Y(it.plan)}" y2="${Y(it.plan)}" stroke="#252525" stroke-width="2"/>`;
+    if(o.labels&&it.cur){g+=`<text class="axis vlab" x="${X(i)}" y="${y-10}" text-anchor="middle" style="fill:#252525;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round">${o.fmt?o.fmt(it.v):it.v}</text><text class="axis plab" x="${X(i)+(RTL?-1:1)*bw/2}" y="${Y(it.plan)-8}" text-anchor="end">${o.planOnly?o.planWord:(o.fmt?o.fmt(it.plan):it.plan)}</text>`}
     else if(o.labels&&band>=40&&!it.fri)g+=`<text class="axis" x="${X(i)}" y="${Math.min(y,it.proj?Y(it.proj):y)-(it.plan&&o.planMark==='tick'&&Y(it.plan)<y?(y-Y(it.plan)):0)-6}" text-anchor="middle" style="fill:#252525;font-weight:600">${o.fmt?o.fmt(it.v):it.v}</text>`;
-    if(o.anchorEnd?(n-1-i)%o.step===0:(i===n-1||(i%o.step===(RTL?(n-1)%o.step:0)&&!(o.step>1&&i===n-2))))g+=`<text class="axis" x="${X(i)}" y="${H-10}" text-anchor="middle" ${it.today?'style="fill:#252525;font-weight:700"':''}>${esc(it.tick)}</text>`;
+    if(o.anchorEnd?((n-1-i)%o.step===0&&(it.today||Math.abs(X(i)-X(n-1))>(TV?150:90))):(i===n-1||(i%o.step===(RTL?(n-1)%o.step:0)&&!(o.step>1&&i===n-2))))g+=`<text class="axis" x="${it.today?X(i)+(RTL?-1:1)*bw/2:X(i)}" y="${H-10}" text-anchor="${it.today?'end':'middle'}" ${it.today?'style="fill:#252525;font-weight:700"':''}>${esc(it.tick)}</text>`;
   });
-  if(o.planMark==='line'){let d='';let prev=null;o.items.forEach((it,i)=>{if(!it.plan){prev=null;return}const a=X(i)-band/2,b=X(i)+band/2;d+=`M${a} ${Y(it.plan)}H${b}`});g+=`<path d="${d}" stroke="#252525" stroke-width="3" fill="none"/>`}
+  if(o.planMark==='line'){let d='';let prev=null;o.items.forEach((it,i)=>{if(!it.plan){prev=null;return}const a=X(i)-band/2,b=X(i)+band/2;d+=`M${a} ${Y(it.plan)}H${b}`});g+=`<path d="${d}" stroke="#252525" stroke-width="2" fill="none"/>`;
+    if(o.planWord){const fi=o.items.findIndex(it=>it.plan);if(fi>=0){const ly=Y(o.items[fi].plan)-7;g+=`<text class="axis" x="${RTL?W-pr-4:pl+4}" y="${ly}" text-anchor="start" style="fill:#252525;font-weight:600">${esc(o.planWord)}</text>`}}}
   const hover=`<rect id="${id}x" x="0" y="${pt}" width="0" height="${ih}" fill="none" stroke="#252525" stroke-width="2" rx="4" style="display:none"/>`;
   let tl='';
-  if(o.target!=null){const ty=Y(o.target);tl=`<line x1="${pl}" x2="${W-pr}" y1="${ty}" y2="${ty}" stroke="#7a5600" stroke-width="2" stroke-dasharray="7 5"/>`;
-    const lw=o.targetLabel.length*(TV?11:8.4)+52;const lx=RTL?pl:W-pr-lw;tl+=`<rect x="${lx}" y="3" width="${lw}" height="26" rx="13" fill="#fcefc7" stroke="#7a5600" stroke-width="1"/><line x1="${lx+10}" x2="${lx+28}" y1="16" y2="16" stroke="#7a5600" stroke-width="2" stroke-dasharray="4 3"/><text class="axis" x="${lx+36}" y="21" text-anchor="start" style="fill:#7a5600;font-weight:600">${esc(o.targetLabel)}</text>`}
+  if(o.target!=null){const ty=Y(o.target);tl=`<line x1="${pl}" x2="${W-pr}" y1="${ty}" y2="${ty}" stroke="#7a5600" stroke-width="1.5" stroke-dasharray="6 5"/>`;
+    const lw=o.targetLabel.length*(TV?11:8.4)+52;const lx=RTL?pl:W-pr-lw;tl+=`<rect x="${lx}" y="3" width="${lw}" height="26" rx="13" fill="#fcefc7" stroke="#7a5600" stroke-width="1"/><line x1="${lx+10}" x2="${lx+28}" y1="16" y2="16" stroke="#7a5600" stroke-width="2" stroke-dasharray="4 3"/><text class="axis" x="${lx+36+(lw-48)/2}" y="21" text-anchor="middle" style="fill:#7a5600;font-weight:600">${esc(o.targetLabel)}</text>`}
   host.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria)}"><defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f6eeee"/><line x1="0" y1="0" x2="0" y2="6" stroke="#8b7d7d" stroke-width="2"/></pattern></defs>${g}${tl}${hover}</svg><div class="tip" role="status" hidden></div><div class="sr" aria-live="polite"></div>`;
   const tip=q('.tip',host),live=q('.sr',host),box=q('#'+id+'x',host);let cur=-1;
   const show=i=>{if(i<0||i>=n)return;if(ACT&&ACT!==hide)ACT();ACT=hide;cur=i;const it=o.items[i];tip.hidden=false;tip.innerHTML=o.tip(it);
@@ -441,6 +549,29 @@ function filterBar(){
   </div>
   <div class="chips" aria-live="polite">${chips.length?`<span>${L('Active filters:','عوامل التصفية:')}</span>`+chips.map(([k,t])=>`<span class="chip"><bdi>${esc(t)}</bdi><button data-rm="${k}" aria-label="${L('Remove filter','إزالة العامل')} ${esc(t)}">${ic('x',20)}</button></span>`).join('')+`<button class="btn text" id="reset">${L('Reset filters','إعادة ضبط')}</button>`:`<span>${L(`Showing all ${ROWS} merchandisers in Jeddah, today.`,`عرض جميع المسوّقين (${ROWS}) في جدة، اليوم.`)}</span>`}</div></section>`}
 
+function heroBand(d){
+  const pct=d.P?Math.round(d.D/d.P*100):0, toT=Math.max(0,d.tgt-d.D);
+  const dec=d.dec, mpct=dec.plan?Math.round(dec.v/dec.plan*100):0, gap=d.doneSum-d.planToDate, projPct=dec.plan?Math.round(d.proj/dec.plan*100):0;
+  const lastDay=fd(new Date(2026,11,31),{day:'numeric',month:'long'}), lastDayS=fd(new Date(2026,11,31),{day:'numeric',month:'short'});
+  const att=d.s.filter(m=>m.st==='idle'||m.st==='notin');
+  const sorted=[...att].sort((a,b)=>(a.st==='idle'?0:1)-(b.st==='idle'?0:1));
+  const rows=sorted.slice(0,3).map(m=>`<li><bdi class="hn">${esc(mName(m).split(' ')[0])}</bdi>${pillS(m.st,m.st==='idle'?m.stText:STN.notin)}</li>`).join('');
+  const more=sorted.length>3?`<li class="more">${L('+'+(sorted.length-3)+' more in the table below','+'+(sorted.length-3)+' آخرون في الجدول أدناه')}</li>`:'';
+  const pPill=`<span class="pillp ${pct>=90?'p-ok':'p-warn'}">${ic(pct>=90?'circle-check':'clock',20)}${pct}% ${L('of plan','من الخطة')}</span>`;
+  const mPill=`<span class="pillp ${gap>=0?'p-ok':projPct<80?'p-bad':'p-warn'}">${ic(gap>=0?'arrow-up':'arrow-down',20)}${L(gap>=0?`Ahead by ${gap} visits`:`Behind by ${-gap} visits`,gap>=0?`متقدم بـ <bdi>${gap}</bdi> زيارة`:`متأخر بـ <bdi>${-gap}</bdi> زيارة`)}</span>`;
+  return `<section class="sec hero" aria-labelledby="hh"><div class="hero-top"><h2 id="hh">${L('Today and December at a glance','نظرة سريعة على اليوم وديسمبر')}</h2><span class="fixed">${L('Not affected by the period filter','لا تتأثر بعامل الفترة')}</span></div>
+   <div class="hp"><div class="hl">${ic('calendar',ICS)}<span>${L('Visits today','زيارات اليوم')}</span></div>
+    <div class="hv"><bdi>${d.D}</bdi><small>${RTL?'من <bdi>'+d.P+'</bdi>':'of '+d.P}</small></div>${pPill}
+    <div class="hbar" role="img" aria-label="${pct}% ${L('of today plan; target 90%','من خطة اليوم؛ الهدف 90%')}"><i style="width:${Math.min(100,pct)}%"></i><b style="inset-inline-start:${TARGET*100}%"></b></div>
+    <p class="hn2">${L(`${toT} more to reach the 90% target (${d.tgt})`,`<bdi>${toT}</bdi> زيارة إضافية للوصول إلى هدف 90% (<bdi>${d.tgt}</bdi>)`)}</p></div>
+   <div class="hp"><div class="hl">${ic('chart-column',ICS)}<span>${L('December so far','ديسمبر حتى الآن')}</span></div>
+    <div class="hv"><bdi>${nf(dec.v)}</bdi><small>${RTL?'من <bdi>'+nf(dec.plan)+'</bdi>':'of '+nf(dec.plan)}</small></div>${mPill}
+    <div class="hbar" role="img" aria-label="${mpct}%"><i style="width:${Math.min(100,mpct)}%"></i><b style="inset-inline-start:${Math.min(100,d.proj/dec.plan*100)}%"></b></div>
+    <p class="hn2">${L(`On pace for ${nf(d.proj)} by ${lastDayS} · ${projPct}%`,`على المسار لبلوغ ${nf(d.proj)} بحلول ${lastDayS} · ${projPct}%`)}</p></div>
+   <div class="hp"><div class="hl">${ic('triangle-alert',ICS)}<span>${L('Needs attention','يحتاج متابعة')}</span></div>
+    <div class="hv"><bdi>${att.length}</bdi><small>${RTL?'من <bdi>'+d.s.length+'</bdi> مسوّقين':'of '+d.s.length+' merchandisers'}</small></div>
+    ${att.length?`<ul class="alist">${rows}${more}</ul>`:`<p class="hn2">${L('Everyone is on track right now.','الجميع على المسار الآن.')}</p>`}</div></section>`}
+
 function kpiStrip(d){
   const s=d.s,k=kMult(),today=FIL.period==='today';
   const on=s.filter(m=>['idle','atshop','moving'].includes(m.st)).length, notin=s.filter(m=>m.st==='notin').length,out=s.filter(m=>m.st==='out').length;
@@ -456,30 +587,26 @@ function kpiStrip(d){
   const lvAvg=avg&&avg/8<.8?'d-bad':'d-warn';
   const dl=(cls,arrow,txt)=>`<span class="delta ${cls}">${ic(arrow,20)}${txt}</span>`;
   const T=[
-   {ic:'users',tone:'t-wine',label:L('On duty now','على رأس العمل'),val:today?`<bdi>${on}</bdi><small>${RTL?'من <bdi>'+s.length+'</bdi>':'of '+s.length}</small>`:`<bdi>${(s.length*.86).toFixed(1)}</bdi><small>${RTL?'من <bdi>'+s.length+'</bdi>':'of '+s.length}</small>`,pct:s.length?(today?on:s.length*.86)/s.length*100:0,fill:'f-wine',note:today?L(`${notin} not checked in · ${out} checked out`,`${notin} لم يسجّل · ${out} سجّل الخروج`):L('Average per day','المتوسط اليومي'),delta:dl(lvOn,'arrow-down',L(`1 fewer · worse than ${pv}`,`أقل بواحد · أسوأ من ${pv}`)),sp:[4,4,4,3,4,3,on],c:'#881023'},
-   {ic:'clock',tone:'t-warn',label:L('Shift start','بدء الدوام'),val:start?`<bdi dir="ltr">${mmss(start)}</bdi>`:'—',note:L('Average · planned 08:00','المتوسط · المخطط 08:00'),delta:dl(lvShift,'arrow-up',L(`17 min later · worse than ${pv}`,`أبكر بـ 17 دقيقة · أسوأ من ${pv}`).replace(L('x','x'),'')),sp:[8.1,8.2,8.3,8.1,8.1,8.1,(start||500)/60],c:'#7a5600',raw:true},
-   {ic:'triangle-alert',tone:missed?(lvMiss==='d-bad'?'t-bad':'t-warn'):'t-ok',label:L('Missed visits','زيارات فائتة'),val:`<bdi>${missed}</bdi><small>${L('shops not covered','متاجر لم تُزر')}</small>`,valcls:missed?(lvMiss==='d-bad'?'bad':'warn'):'',note:missed?L('Missed on the planned day · follow up','فاتت في يوم الخطة · تحتاج متابعة'):L('Nothing missed','لا يوجد'),delta:dl(lvMiss,'arrow-up',L(`1 more · worse than ${pv}`,`أكثر بواحد · أسوأ من ${pv}`)),sp:[1,0,2,1,0,1,sum(s,'missed')],c:'#a7162b'},
-   {ic:'timer',tone:'t-warn',label:L('Time per shop','الوقت لكل متجر'),val:avg?`<bdi>${avg.toFixed(0)}</bdi><small>${L('min','د')}</small>`:'—',pct:avg?Math.min(100,avg/8*100):0,fill:'f-gold',mark:100,note:L('Average · target 8 min, 1 min below','المتوسط · الهدف 8 دقائق، أقل بدقيقة'),delta:dl(lvAvg,'arrow-down',L(`1 min shorter · worse than ${pv}`,`أقصر بدقيقة · أسوأ من ${pv}`)),sp:[8,8,9,8,8,8,avg||7],c:'#7a5600'},
-   {ic:'image',tone:'t-gold',label:L('Posters (2+)','ملصقات (2+)'),val:`<bdi>${pw}</bdi><small>${RTL?'من <bdi>'+pn+'</bdi>':'of '+pn}</small>`,pct:ppct,fill:'f-gold',note:L(`Shops with 2+ posters · ${p1} with one · ${p0} none`,`متاجر بها ملصقان أو أكثر · ${p1} بملصق واحد · ${p0} بدون`),delta:dl('d-good','arrow-up',L(`6 pts higher · better than ${pv}`,`أعلى بـ 6 نقاط · أفضل من ${pv}`)),sp:[58,60,55,62,59,58,ppct],c:'#7a5600',link:L('View shops','عرض المتاجر')}
+   {ic:'users',tone:'t-wine',label:L('On duty now','على رأس العمل'),val:today?`<bdi>${on}</bdi><small>${RTL?'من <bdi>'+s.length+'</bdi>':'of '+s.length}</small>`:`<bdi>${(s.length*.86).toFixed(1)}</bdi><small>${RTL?'من <bdi>'+s.length+'</bdi>':'of '+s.length}</small>`,pct:s.length?(today?on:s.length*.86)/s.length*100:0,fill:'f-wine',note:today?L(`${notin} not in · ${out} checked out`,`${notin} لم يسجّل · ${out} خرج`):L('Average per day','المتوسط اليومي'),tip:today?L(`${notin} not checked in · ${out} checked out`,`${notin} لم يسجّل · ${out} سجّل الخروج`):'',delta:dl(lvOn,'arrow-down',L(`1 fewer · worse`,`أقل بواحد · أسوأ`)),sp:[4,4,4,3,4,3,on],c:'#881023'},
+   {ic:'clock',tone:'t-warn',label:L('Shift start','بدء الدوام'),val:start?`<bdi dir="ltr">${mmss(start)}</bdi>`:'—',note:L('Average · planned 08:00','المتوسط · المخطط 08:00'),delta:dl(lvShift,'arrow-up',L('17 min later · worse','متأخر 17 دقيقة · أسوأ')),sp:[8.1,8.2,8.3,8.1,8.1,8.1,(start||500)/60],c:'#7a5600',raw:true},
+   {ic:'triangle-alert',tone:missed?(lvMiss==='d-bad'?'t-bad':'t-warn'):'t-ok',label:L('Missed visits','زيارات فائتة'),val:`<bdi>${missed}</bdi><small>${L('shops','متاجر')}</small>`,valcls:missed?(lvMiss==='d-bad'?'bad':'warn'):'',note:missed?L('Missed on planned day','فاتت في يوم الخطة'):L('Nothing missed','لا يوجد'),tip:missed?L('Missed on the planned day · follow up','فاتت في يوم الخطة · تحتاج متابعة'):'',delta:dl(lvMiss,'arrow-up',L('1 more · worse','أكثر بواحد · أسوأ')),sp:[1,0,2,1,0,1,sum(s,'missed')],c:'#a7162b'},
+   {ic:'timer',tone:'t-warn',label:L('Time per shop','الوقت لكل متجر'),val:avg?`<bdi>${avg.toFixed(0)}</bdi><small>${L('min','د')}</small>`:'—',pct:avg?Math.min(100,avg/8*100):0,fill:'f-gold',mark:100,note:L('Average · target 8 min','المتوسط · الهدف 8 دقائق'),tip:L('Average · target 8 min, 1 min below','المتوسط · الهدف 8 دقائق، أقل بدقيقة'),delta:dl(lvAvg,'arrow-down',L('1 min shorter · worse','أقصر بدقيقة · أسوأ')),sp:[8,8,9,8,8,8,avg||7],c:'#7a5600'},
+   {ic:'image',tone:'t-gold',label:L('Posters (2+)','ملصقات (2+)'),val:`<bdi>${pw}</bdi><small>${RTL?'من <bdi>'+pn+'</bdi>':'of '+pn}</small>`,pct:ppct,fill:'f-gold',note:L('Shops with 2+ posters','متاجر بها ملصقان أو أكثر'),tip:L(`Shops with 2+ posters · ${p1} with one · ${p0} none`,`متاجر بها ملصقان أو أكثر · ${p1} بملصق واحد · ${p0} بدون`),delta:dl('d-good','arrow-up',L('6 pts higher · better','أعلى بـ 6 نقاط · أفضل')),sp:[58,60,55,62,59,58,ppct],c:'#7a5600',link:L('View shops','عرض المتاجر')}
   ];
-  T[1].delta=dl(lvShift,'arrow-up',L(`17 min later · worse than ${pv}`,`متأخر بـ 17 دقيقة · أسوأ من ${pv}`));
-  return `<section class="sec kpis" aria-label="${L('Key numbers','المؤشرات الرئيسية')}">`+T.map((t,i)=>`<a class="kpi" href="#" onclick="wip();return false" aria-label="${esc(t.label)}">
+    return `<section class="sec kpis" aria-label="${L('Key numbers','المؤشرات الرئيسية')}">`+T.map((t,i)=>`<a class="kpi k-${t.tone.replace('t-','')}" href="#" onclick="wip();return false" aria-label="${esc(t.label)}" title="${esc([t.label,(t.tip||t.note).replace(/<[^>]+>/g,''),t.delta.replace(/<[^>]+>/g,'')+' '+L('vs','مقابل')+' '+pv].join(' · '))}">
    <span class="go flip">${ic('chevron-right',20)}</span>
    <div class="top"><span class="tile ${t.tone}">${ic(t.ic,ICS+(TV?0:2))}</span><span>${t.label}</span></div>
-   <div class="row"><div class="val ${t.valcls||''}">${t.val}</div>${TV?'':spark(t.sp.map(Number),t.c)}</div>
-   ${t.pct!=null?`<div class="bar" role="img" aria-label="${Math.round(t.pct)}%"><i class="${t.fill}" style="width:${Math.min(100,t.pct)}%"></i>${t.mark?`<b class="mk" style="inset-inline-start:${t.mark}%"></b>`:''}</div>`:''}
-   <div class="note">${t.note}</div>${t.delta}</a>`).join('')+`</section>`}
+   <div class="val ${t.valcls||''}">${t.val}</div>${TV?'':spark(t.sp.map(Number),t.c)}
+   <div class="note">${t.note}</div><div class="dl">${t.delta}</div></a>`).join('')+`</section>`}
 
 function dailyCard(d){
   const pct=d.P?Math.round(d.D/d.P*100):0;
   const toT=Math.max(0,d.tgt-d.D);
   const sumTxt=L(`Daily visits, last 30 days. Today ${d.D} of ${d.P} planned (${pct}%). Daily target ${d.tgt}. ${d.below} of ${d.belowOf} working days were below target. Fridays are weekend days with no plan.`,`الزيارات اليومية لآخر 30 يومًا. اليوم ${d.D} من ${d.P} مخططة (${pct}%). الهدف اليومي ${d.tgt}. ${d.below} من ${d.belowOf} أيام عمل كانت دون الهدف. الجمعة عطلة بلا خطة.`);
   const fm=x=>fd(x,{weekday:'short',day:'numeric',month:'short'});
-  return `<article class="card" id="daily" aria-labelledby="dh"><div class="h"><span class="tile t-wine">${ic('calendar',ICS+2)}</span><div class="grow"><h2 id="dh">${L('Daily visits','الزيارات اليومية')}</h2><p class="sub" id="dsub">${L('Visits per day, last 30 days. Follows City, Zone and Merchandiser, not the period.','عدد الزيارات في اليوم، آخر 30 يومًا. يتبع المدينة والمنطقة والمسوّق، وليس الفترة.')}</p></div><button class="btn" data-tt="daily" aria-pressed="false">${ic('table',20)}<span>${L('View as table','عرض كجدول')}</span></button></div>
+  return `<article class="card" id="daily" aria-labelledby="dh"><div class="h"><span class="tile t-wine">${ic('calendar',ICS+2)}</span><div class="grow"><h2 id="dh">${L('Daily visits','الزيارات اليومية')}</h2><p class="sub" id="dsub">${L('Last 30 days · follows City, Zone, Merchandiser','آخر 30 يومًا · يتبع المدينة والمنطقة والمسوّق')}</p></div><button class="btn" data-tt="daily" aria-pressed="false">${ic('table',20)}<span>${L('View as table','عرض كجدول')}</span></button></div>
    ${STATE==='empty'?emptyBox(L('No visits or plan for this selection','لا زيارات أو خطة لهذا الاختيار'),L('Check the zone or merchandiser filter, or the daily plan source.','تحقق من المنطقة أو المسوّق أو مصدر الخطة اليومية.')):`
-   <div class="head"><div class="big"><bdi>${d.D}</bdi> <small>${RTL?'من <bdi>'+d.P+'</bdi> زيارة اليوم':'of '+d.P+' visits today'}</small></div><span class="pillp ${pct>=90?'p-ok':'p-warn'}">${ic(pct>=90?'circle-check':'clock',20)}${pct}% ${L('of plan','من الخطة')}</span></div>
-   <div class="prog"><div class="bar" role="img" aria-label="${pct}% ${L('of today plan; target 90%','من خطة اليوم؛ الهدف 90%')}"><i class="f-wine" style="width:${Math.min(100,pct)}%"></i><b class="mk" style="inset-inline-start:${TARGET*100}%"></b></div><div class="lab"><span>${L(`${toT} more visits to reach the 90% target (${d.tgt})`,`<bdi>${toT}</bdi> زيارة إضافية للوصول إلى الهدف 90% (<bdi>${d.tgt}</bdi>)`)}</span><span>${L('Target 90%','الهدف 90%')}</span></div></div>
-   <div class="legend" aria-hidden="false"><span><i class="sw" style="background:#881023"></i>${L('Visits done','زيارات منجزة')}</span><span><i class="sw" style="background:#f6e3e7;border:2px dashed #881023"></i>${L('Below target','دون الهدف')}</span><span><i class="sw" style="background:#e6b103;border:2px solid #252525"></i>${L('Today so far','اليوم حتى الآن')}</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,#f6eeee 0 3px,#8b7d7d 3px 5px);border:1px dashed #8b7d7d"></i>${L('Friday, no plan','الجمعة، بلا خطة')}</span><span><i class="sw" style="height:3px;background:#252525"></i>${L('Daily plan','الخطة اليومية')}</span></div>
+   <div class="legend"><span><i class="sw" style="background:#881023"></i>${L('Visits done','زيارات منجزة')}</span><span><i class="sw" style="background:#f6e3e7;border:2px dashed #881023"></i>${L('Below target','دون الهدف')}</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,#f6eeee 0 3px,#8b7d7d 3px 5px);border:1px dashed #8b7d7d"></i>${L('Friday, no plan','الجمعة، بلا خطة')}</span></div>
    <div class="chart" id="cd" tabindex="0" role="group" aria-label="${esc(sumTxt)} ${L('Use left and right arrow keys to read each day.','استخدم أسهم اليمين واليسار لقراءة كل يوم.')}"></div>
    <div class="vwrap" id="td" hidden tabindex="0"><table class="dt"><caption class="sr">${L('Daily visits, last 30 days','الزيارات اليومية لآخر 30 يومًا')}</caption><thead><tr><th scope="col">${L('Day','اليوم')}</th><th scope="col">${L('Done','المنجز')}</th><th scope="col">${L('Plan','الخطة')}</th><th scope="col">${L('% of plan','% من الخطة')}</th></tr></thead><tbody>${[...d.items].reverse().map(x=>`<tr><td>${fm(x.d)}${x.today?' · '+L('today','اليوم'):''}${x.fri?' · '+L('Friday','الجمعة'):''}</td><td><bdi>${x.v}</bdi></td><td><bdi>${x.plan||'—'}</bdi></td><td>${x.plan?Math.round(x.v/x.plan*100)+'%':'—'}</td></tr>`).join('')}</tbody></table></div>
    <div class="foot"><div><span>${L('Average per working day','المتوسط لكل يوم عمل')}</span><b><bdi>${d.avgDay.toFixed(1)}</bdi></b></div><div><span>${L('Best day','أفضل يوم')}</span><b><bdi>${d.best.v}</bdi> <small>${fd(d.best.d,{day:'numeric',month:'short'})}</small></b></div><div><span>${L('Days below target','أيام دون الهدف')}</span><b><bdi>${d.below}</bdi> <small>${RTL?'من <bdi>'+d.belowOf+'</bdi>':'of '+d.belowOf}</small></b></div></div>`}</article>`}
@@ -490,11 +617,9 @@ function monthlyCard(d){
   const lastDay=fd(new Date(2026,11,31),{day:'numeric',month:'long'});
   const sumTxt=L(`Monthly visits, January to December 2026. December so far ${dec.v} of ${dec.plan} planned (${pct}%). On pace for ${d.proj} by 31 December, ${Math.abs(short)} ${short>0?'short of':'above'} plan.`,`الزيارات الشهرية من يناير إلى ديسمبر 2026. ديسمبر حتى الآن ${dec.v} من ${dec.plan} (${pct}%). على المسار لبلوغ ${d.proj} بنهاية 31 ديسمبر.`);
   const mn=x=>fd(x,{month:'short'});
-  return `<article class="card" id="monthly" aria-labelledby="mh"><div class="h"><span class="tile t-gold">${ic('chart-column',ICS+2)}</span><div class="grow"><h2 id="mh">${L('Monthly visits','الزيارات الشهرية')}</h2><p class="sub">${L('Visits per month, last 12 months. Number above a bar = visits done. Follows City, Zone and Merchandiser, not the period.','عدد الزيارات في الشهر، آخر 12 شهرًا. الرقم فوق العمود = الزيارات المنجزة. يتبع المدينة والمنطقة والمسوّق، وليس الفترة.')}</p></div><button class="btn" data-tt="monthly" aria-pressed="false">${ic('table',20)}<span>${L('View as table','عرض كجدول')}</span></button></div>
+  return `<article class="card" id="monthly" aria-labelledby="mh"><div class="h"><span class="tile t-wine">${ic('chart-column',ICS+2)}</span><div class="grow"><h2 id="mh">${L('Monthly visits','الزيارات الشهرية')}</h2><p class="sub">${L('Last 12 months · follows City, Zone, Merchandiser','آخر 12 شهرًا · يتبع المدينة والمنطقة والمسوّق')}</p></div><button class="btn" data-tt="monthly" aria-pressed="false">${ic('table',20)}<span>${L('View as table','عرض كجدول')}</span></button></div>
    ${STATE==='empty'?emptyBox(L('No monthly plan set for this selection','لا توجد خطة شهرية لهذا الاختيار'),L('Ask an admin to add the plan for these zones.','اطلب من المسؤول إضافة الخطة لهذه المناطق.')):`
-   <div class="head"><div class="big"><bdi>${nf(dec.v)}</bdi> <small>${RTL?'من <bdi>'+nf(dec.plan)+'</bdi> زيارة في ديسمبر':'of '+nf(dec.plan)+' visits in December'}</small></div><span class="pillp ${gap>=0?'p-ok':projPct<80?'p-bad':'p-warn'}">${ic(gap>=0?'arrow-up':'arrow-down',20)}${L(gap>=0?`Ahead by ${gap} visits`:`Behind by ${-gap} visits`,gap>=0?`متقدم بـ <bdi>${gap}</bdi> زيارة`:`متأخر بـ <bdi>${-gap}</bdi> زيارة`)}</span></div>
-   <div class="prog"><div class="bar" role="img" aria-label="${pct}%"><i class="f-wine" style="width:${Math.min(100,pct)}%"></i><b class="mk" style="inset-inline-start:${Math.min(100,d.proj/dec.plan*100)}%"></b></div><div class="lab"><span>${L(`On pace for ${nf(d.proj)} by ${lastDay} (${projPct}% of plan, ${nf(Math.abs(short))} ${short>0?'short':'over'})`,`على المسار لبلوغ ${nf(d.proj)} بحلول ${lastDay} (${projPct}% من الخطة)`)}</span><span>${L('Marker = projected','العلامة = المتوقع')}</span></div></div>
-   <div class="legend"><span><i class="sw" style="background:#881023"></i>${L('Visits done (number above bar)','زيارات منجزة (الرقم فوق العمود)')}</span><span><i class="sw" style="background:#e6b103;border:2px solid #252525"></i>${L('December so far','ديسمبر حتى الآن')}</span><span><i class="sw" style="border:2px dashed #7a5600"></i>${L('Projected finish','النهاية المتوقعة')}</span><span><i class="sw" style="height:3px;background:#252525"></i>${L('Monthly plan (tick)','الخطة الشهرية (علامة)')}</span></div>
+   <div class="legend"><span><i class="sw" style="background:#881023"></i>${L('Visits done','زيارات منجزة')}</span><span><i class="sw" style="background:#e6b103;border:2px solid #252525"></i>${L('December so far','ديسمبر حتى الآن')}</span><span><i class="sw" style="border:2px dashed #7a5600"></i>${L('Projected finish','النهاية المتوقعة')}</span></div>
    <div class="chart" id="cm" tabindex="0" role="group" aria-label="${esc(sumTxt)} ${L('Use left and right arrow keys to read each month.','استخدم أسهم اليمين واليسار لقراءة كل شهر.')}"></div>
    <div class="vwrap" id="tm" hidden tabindex="0"><table class="dt"><caption class="sr">${L('Monthly visits 2026','الزيارات الشهرية 2026')}</caption><thead><tr><th scope="col">${L('Month','الشهر')}</th><th scope="col">${L('Done','المنجز')}</th><th scope="col">${L('Plan','الخطة')}</th><th scope="col">${L('% of plan','% من الخطة')}</th></tr></thead><tbody>${[...d.months].reverse().map(x=>`<tr><td>${fd(x.d,{month:'long'})}${x.cur?' · '+L('so far','حتى الآن'):''}</td><td><bdi>${nf(x.v)}</bdi></td><td><bdi>${nf(x.plan)}</bdi></td><td>${Math.round(x.v/x.plan*100)}%</td></tr>`).join('')}</tbody></table></div>
    <div class="foot"><div><span>${L('Vs same point last month','مقارنة بنفس النقطة الشهر الماضي')}</span><b><bdi>${nf(d.doneSum)}</bdi> <small>${L('vs','مقابل')} <bdi>${nf(d.nov15)}</bdi> <bdi dir="ltr">(1–5)</bdi></small></b></div><div><span>${L('Per working day','لكل يوم عمل')}</span><b><bdi>${d.pwd.toFixed(1)}</bdi> <small>${L('vs','مقابل')} <bdi>${d.nov15pwd.toFixed(1)}</bdi></small></b></div><div><span>${L('Working days left','أيام العمل المتبقية')}</span><b><bdi>${dec.wd-d.doneDays-1}</bdi> <small>${L('after today','بعد اليوم')}</small></b></div></div>`}</article>`}
@@ -520,7 +645,7 @@ function liveRow(d){
     <div class="l2">${m.shopCode?`<span>${L('Last shop','آخر متجر')}:</span><span class="shop ar" lang="ar" dir="rtl">${m.shop}</span><bdi>${m.shopCode}</bdi>`:`<span>${L('No check-in yet','لا تسجيل حضور بعد')}</span>`}</div>
     ${m.gps?`<div class="gps">${ic('triangle-alert',ICS)}${m.gps}</div>`:''}
     <div class="l2"><a href="#" onclick="wip();return false">${m.cout?L('See day summary','عرض ملخص اليوم'):m.st==='notin'?L('Call','اتصال'):L('Open on map','فتح على الخريطة')}<span class="flip">${ic('chevron-right',20)}</span></a></div></li>`).join('');
-  const mapCard=`<article class="card"><div class="h"><span class="tile t-info">${ic('map-pinned',ICS+2)}</span><div class="grow"><h2>${L('Live map','الخريطة المباشرة')}</h2><p class="sub">${L('Last known location of each merchandiser','آخر موقع معروف لكل مسوّق')}</p></div></div>
+  const mapCard=`<article class="card"><div class="h"><span class="tile t-wine">${ic('map-pinned',ICS+2)}</span><div class="grow"><h2>${L('Live map','الخريطة المباشرة')}</h2><p class="sub">${L('Last known location of each merchandiser','آخر موقع معروف لكل مسوّق')}</p></div></div>
    <div class="mapbox" id="map" role="group" aria-label="${L('Map of Jeddah with merchandiser locations','خريطة جدة بمواقع المسوّقين')}">${mapSvg()}
     <span class="badge-now"><span class="dot" style="color:var(--ok)"></span>${L('Just now · 15:47','الآن · 15:47')}</span>
     <span class="maplab" style="left:3%;top:90%">${L('Red Sea','البحر الأحمر')}</span>
@@ -560,7 +685,9 @@ function tableCard(d){
   <p class="tnote">${ic('route',20)}<span>${L('Merchandisers who share a car and route are each credited with the route visits, so rows can add up to more than the totals.','المسوّقون الذين يتشاركون سيارة ومسارًا يُحتسب لكل منهم زيارات المسار، لذا قد تزيد مجاميع الصفوف عن الإجمالي.')}</span></p></section>`}
 
 function skeleton(){const b=(h,w='100%',c='')=>`<span class="sk ${c}" style="height:${h}px;width:${w}"></span>`;
-  return `<div class="sec kpis" aria-busy="true">${[1,2,3,4,5].map(()=>`<div class="kpi">${b(40,'70%')}${b(36,'50%')}${b(10)}${b(18,'80%')}</div>`).join('')}</div>
+  const hb=(h,w)=>`<span class="sk" style="height:${h}px;width:${w};background:var(--wine-2)"></span>`;
+  return `<div class="sec hero" aria-busy="true"><div class="hero-top">${hb(22,'260px')}</div>${[1,2,3].map(()=>`<div class="hp">${hb(20,'120px')}${hb(56,'160px')}${hb(32,'140px')}${hb(10,'100%')}</div>`).join('')}</div>
+  <div class="sec kpis" aria-busy="true">${[1,2,3,4,5].map(()=>`<div class="kpi">${b(40,'70%')}${b(36,'50%')}${b(10)}${b(18,'80%')}</div>`).join('')}</div>
   <div class="sec two">${[1,2].map(()=>`<div class="card" style="display:grid;gap:14px">${b(28,'40%')}${b(56,'35%')}${b(10)}${b(220)}${b(40)}</div>`).join('')}</div>
   <div class="sec live-row"><div class="card">${b(28,'30%')}<div style="height:12px"></div>${b(380)}</div><div class="card" style="display:grid;gap:14px">${b(28,'30%')}${b(44)}${b(80)}${b(80)}${b(80)}</div></div>
   <div class="sec card" style="display:grid;gap:14px">${b(28,'30%')}${b(48)}${b(60)}${b(60)}${b(60)}</div><p class="sr" role="status">${L('Loading dashboard','جارٍ تحميل اللوحة')}</p>`}
@@ -575,28 +702,29 @@ function render(){
   h+=filterBar();
   if(STATE==='error'){h+=`<div class="sec card"><div class="state">${ic('triangle-alert',32)}<h3>${L('We could not reach the visits service','تعذّر الوصول إلى خدمة الزيارات')}</h3><p>${L('Check the connection and try again. Error code LD-503.','تحقق من الاتصال وحاول مجددًا. رمز الخطأ LD-503.')}</p><button class="btn gold" id="retry2">${ic('refresh-cw',20)}${L('Try again','حاول مرة أخرى')}</button></div></div>`;root.innerHTML=h;wire();return}
   if(STATE==='empty'){
-    h+=`<section class="sec kpis">${[['users',L('On duty now','على رأس العمل')],['clock',L('Shift start','بدء الدوام')],['triangle-alert',L('Missed visits','زيارات فائتة')],['timer',L('Time per shop','الوقت لكل متجر')],['image',L('Posters (2+)','ملصقات (2+)')]].map(([i,t])=>`<div class="kpi"><div class="top"><span class="tile t-na">${ic(i,ICS+2)}</span><span>${t}</span></div><div class="val">—</div><div class="note">${L('No data yet','لا بيانات بعد')}</div></div>`).join('')}</section>`;
+    h+=`<section class="sec hero" aria-labelledby="hh"><div class="hero-top"><h2 id="hh">${L('Today and December at a glance','نظرة سريعة على اليوم وديسمبر')}</h2><span class="fixed">${L('Not affected by the period filter','لا تتأثر بعامل الفترة')}</span></div>${[['calendar',L('Visits today','زيارات اليوم')],['chart-column',L('December so far','ديسمبر حتى الآن')],['triangle-alert',L('Needs attention','يحتاج متابعة')]].map(([i,t])=>`<div class="hp"><div class="hl">${ic(i,ICS)}<span>${t}</span></div><div class="hv">—</div><p class="hn2">${L('No data yet','لا بيانات بعد')}</p></div>`).join('')}</section>`;
+    h+=`<section class="sec kpis">${[['users',L('On duty now','على رأس العمل')],['clock',L('Shift start','بدء الدوام')],['triangle-alert',L('Missed visits','زيارات فائتة')],['timer',L('Time per shop','الوقت لكل متجر')],['image',L('Posters (2+)','ملصقات (2+)')]].map(([i,t])=>`<div class="kpi k-na"><div class="top"><span class="tile t-na">${ic(i,ICS+2)}</span><span>${t}</span></div><div class="val">—</div><div class="note">${L('No data yet','لا بيانات بعد')}</div></div>`).join('')}</section>`;
     h+=`<div class="sec two">${dailyCard(d)}${monthlyCard(d)}</div><div class="sec card"><div class="state">${ic('map-pinned',32)}<h3>${L('Nobody is on shift','لا أحد على رأس العمل')}</h3><p>${L('The map and the merchandiser table fill in when the first check-in arrives.','تمتلئ الخريطة وجدول المسوّقين عند وصول أول تسجيل حضور.')}</p></div></div>`;
     root.innerHTML=h;wire();return}
-  h+=kpiStrip(d)+(TV?`<div class="sec tv3">${dailyCard(d)}${monthlyCard(d)}${liveRow(d)}</div>`:`<div class="sec two">${dailyCard(d)}${monthlyCard(d)}</div>`+liveRow(d))+tableCard(d)+`<p class="demo">${L('Illustrative data','بيانات توضيحية')}</p>`;
+  h+=heroBand(d)+kpiStrip(d)+(TV?`<div class="sec tv3">${dailyCard(d)}${monthlyCard(d)}${liveRow(d)}</div>`:`<div class="sec two">${dailyCard(d)}${monthlyCard(d)}</div>`+liveRow(d))+tableCard(d)+`<p class="demo">${L('Illustrative data','بيانات توضيحية')}</p>`;
   root.innerHTML=h;wire();drawCharts(d);fitLabels();if(!window._fl){window._fl=1;addEventListener('resize',fitLabels)}
 }
 function drawCharts(d){
   const cd=q('#cd'),cm=q('#cm');if(!cd)return;
   const fmt=x=>fd(x,{weekday:'short',day:'numeric',month:'short'});
-  const items0=d.items.map((x,i)=>({...x,below:!x.fri&&!x.today&&x.v<d.tgt,tick:x.today?L('Today','اليوم'):fd(x.d,{day:'numeric',month:'short'}),i}));
+  const items0=d.items.map((x,i)=>({...x,below:!x.fri&&!x.today&&x.v<d.tgt,tick:x.today?L('Today '+x.v,'اليوم '+x.v):fd(x.d,{day:'numeric',month:'short'}),i}));
   const dsub=q('#dsub');
   const items=items0;const nice=(m,st)=>{const a=[];for(let v=0;v<=m;v+=st)a.push(v);return a};const mx=Math.max(d.P,...items.map(x=>x.v));const tk=nice(mx*1.04,mx>150?50:mx>60?20:10);
   const step=()=>cd.clientWidth<520?7:cd.clientWidth<760?7:5;
   const nar=()=>cd.clientWidth<480;
-  const o={items,h:TV?168:268,unit:L('Visits','زيارات'),anchorEnd:true,max:d.P,ticks:tk,planMark:'line',hatch:6,step:7,target:d.tgt,targetLabel:L('Target '+d.tgt,'الهدف '+d.tgt),aria:L('Daily visits bar chart','مخطط الزيارات اليومية'),
+  const o={items,h:TV?150:280,unit:L('Visits','زيارات'),anchorEnd:true,max:d.P,ticks:tk,planMark:'line',planWord:L('Daily plan','الخطة اليومية'),todayLabel:L('Today','اليوم'),hatch:6,step:7,target:d.tgt,targetLabel:L('Target '+d.tgt,'الهدف '+d.tgt),aria:L('Daily visits bar chart','مخطط الزيارات اليومية'),
    tip:it=>`<b>${fmt(it.d)}${it.today?' · '+L('today so far','اليوم حتى الآن'):''}</b>${it.fri?L('Friday · weekend, no plan','الجمعة · عطلة، بلا خطة'):`${RTL?'<bdi>'+it.v+'</bdi> من <bdi>'+it.plan+'</bdi>':it.v+' of '+it.plan} · <bdi>${Math.round(it.v/it.plan*100)}%</bdi>${it.below?'<br>'+L('Below the 90% target','دون هدف 90%'):''}`}`};
-  const draw=()=>{o.step=step();o.items=nar()?items0.slice(-14):items0;if(dsub&&!dsub.dataset.o)dsub.dataset.o=dsub.textContent;if(dsub)dsub.textContent=nar()?dsub.dataset.o.replace(L('last 30 days','آخر 30 يومًا'),L('last 14 days','آخر 14 يومًا')):dsub.dataset.o;chart(cd,o)};draw();let w=cd.clientWidth;new ResizeObserver(()=>{if(cd.clientWidth!==w){w=cd.clientWidth;draw()}}).observe(cd);
+  const draw=()=>{o.step=step();o.items=nar()?items0.slice(-14):items0;if(dsub&&!dsub.dataset.o)dsub.dataset.o=dsub.textContent;if(dsub)dsub.textContent=nar()?dsub.dataset.o.replace(L('Last 30 days','آخر 30 يومًا'),L('Last 14 days','آخر 14 يومًا')):dsub.dataset.o;chart(cd,o)};draw();let w=cd.clientWidth;new ResizeObserver(()=>{if(cd.clientWidth!==w){w=cd.clientWidth;draw()}}).observe(cd);
   const dec=d.dec;
   const mitems=d.months.map(m=>({...m,tick:new Intl.DateTimeFormat(RTL?LOC:'en-US',{month:'short'}).format(m.d),plan:m.plan,proj:m.cur?d.proj:0}));
   const mmx=Math.max(...mitems.map(m=>Math.max(m.v,m.plan,m.proj)));
   const fmtK=v=>v>=1000?(v/1000).toFixed(1).replace('.0','')+'k':String(v);
-  const mo={items:mitems,h:TV?168:286,unit:L('Visits','زيارات'),max:mmx,ticks:nice(mmx*1.04,mmx>1500?500:mmx>600?200:100),planMark:'tick',labels:true,fmt:fmtK,maxBar:44,fill:.6,step:1,aria:L('Monthly visits bar chart','مخطط الزيارات الشهرية'),
+  const mo={items:mitems,h:TV?150:280,unit:L('Visits','زيارات'),max:mmx,ticks:nice(mmx*1.04,mmx>1500?500:mmx>600?200:100),planMark:'tick',planWord:L('Plan','الخطة'),planOnly:true,labels:true,fmt:fmtK,maxBar:44,fill:.6,step:1,aria:L('Monthly visits bar chart','مخطط الزيارات الشهرية'),
    tip:it=>`<b>${fd(it.d,{month:'long',year:'numeric'})}${it.cur?' · '+L('so far','حتى الآن'):''}</b>${L('Visits done ','الزيارات المنجزة ')}<bdi>${nf(it.v)}</bdi> · ${L('plan ','الخطة ')}<bdi>${nf(it.plan)}</bdi> (<bdi>${Math.round(it.v/it.plan*100)}%</bdi>)${it.cur?'<br>'+L('On pace for ','المتوقع ')+'<bdi>'+nf(it.proj)+'</bdi>':''}`};
   const drawM=()=>{mo.step=(cm.clientWidth-60)/12<(RTL?64:46)?2:1;chart(cm,mo)};drawM();let w2=cm.clientWidth;new ResizeObserver(()=>{if(cm.clientWidth!==w2){w2=cm.clientWidth;drawM()}}).observe(cm);
 }

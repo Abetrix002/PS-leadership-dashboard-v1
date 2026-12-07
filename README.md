@@ -1,4 +1,66 @@
-# Leadership Dashboard v1 · redesign mock
+# Leadership Dashboard v2 · visual design upgrade
+
+Same content, data, query params and Daily / Monthly visits cards as v1 (`../leadership-dashboard-v1/`, untouched and still the deployed one). v2 raises the visual design: a clear first read, one number scale, one colour system, calmer charts, brand focus and motion rules. Not deployed.
+
+Evidence of the two skills used: `SKILLS-APPLIED.md` (Intent evaluate scorecard of v1, UI/UX Pro Max queries and where each landed, what was rejected). Checks: `fontcheck.json` (0 violations in 11 views), `contrast.json` (0 failures). Screenshots at DPR 2 in `screenshots/`, side by side in `screenshots/before-after-1440.png`.
+
+Run: `cd design/leadership-dashboard-v2 && python3 -m http.server 8765`, open `http://127.0.0.1:8765/index.html`. `src.html` is the source; `python3 build.py` inlines the Lucide icons into `index.html`. Query params are unchanged: `lang=ar`, `tv=1`, `dev=1`, `rows=12`, `state=loading|empty|error`, `period`, `zone`, `m`.
+
+## Changelog v1 -> v2
+
+1. **"Today at a glance" hero band** (brand wine, new). Three numbers: Visits today (38 of 79, 48% of plan, 90% target marker), December so far (325 of 2,133, behind by 29, projected finish), Needs attention (3 of 4 merchandisers, with names and status pills). It is the first read; everything below supports it. The numbers come from the same `derive()` as the cards, so they cannot disagree.
+2. **Supporting KPIs are lighter.** Smaller tile, 28 px values, a 4 px status edge (green / amber / red / wine / neutral) instead of equal-weight tinted boxes.
+3. **One number scale:** hero 56, card headline 44, KPI 28, foot 20, body 16, meta 14 (TV 64 / 60 / 40). Tabular figures everywhere. Units and "of N" are lighter weight and quieter in colour.
+4. **One semantic colour system.** Wine = brand and data. Green = on target. Amber (text #7a5600) = attention. Red = problems only. Blue = the Moving status only. Card-header tiles are all neutral wine tint (v1 used wine, gold and blue for decoration).
+5. **Charts:** rounded bar tops, lighter 1 px grid, a real baseline, 2 px plan line (was 3), 1.5 px dashed target line, direct value labels on today (38) and December (325). Both charts are 280 px tall and, through a CSS subgrid, the Daily and Monthly cards share header, headline, progress, legend and chart rows, so the chart baselines line up at every width where they sit side by side. Fixed a v1 bug: the Arabic "الهدف 71" target pill label spilled outside its pill.
+6. **Spacing:** 8 px scale (gap 24, KPI gap 16, card padding 24), radius 16.
+7. **Table, Right now, map:** row hover and focus tint, active sort in wine, status-coloured chevron nudge on hover, 12 x 16 px cell padding; sticky header unchanged and verified with `?rows=12`.
+8. **Focus and motion:** focus ring is brand wine, 3 px solid (9.8:1 on white); gold on the wine hero and app bar. 180 ms ease-out on hover changes. `prefers-reduced-motion` turns transitions and scrolling animation off. `touch-action: manipulation` on controls.
+9. **States:** loading shows a hero skeleton (no layout jump); empty shows the hero with dashes and "No data yet"; error is unchanged.
+10. **TV mode (1920 x 1080, no scroll):** hero is a compact one-row strip (values and pills, no bars), the Daily and Monthly headline rows are hidden because the hero already carries them, legends trimmed to two items, map and chart heights reduced. Page height measures exactly 1080.
+
+## Changelog: v2 fix round
+
+Backups: `index.pre-fix2.bak.html`, `src.pre-fix2.bak.html`. All numbers unchanged (38 of 79, 48%, 325 of 2,133, 29 behind, 1,937, 73.2, 6 of 25, 287 vs 365, 71.8, 22, 2 of 4, 08:22, 2, 7 min, 23 of 36).
+- **F1:** the hero is the single home for the headline numbers. Daily and Monthly cards no longer have the big headline row, the progress bar or the "33 more / On pace for" caption. Cards now run title + one-line subtitle, legend, chart, 3 footer stats. "Target 71" and the dashed projected-finish bar stay on the charts. Hero title is "Today and December at a glance" with "Not affected by the period filter" on the same line.
+- **Hero height:** 326 px to 236 px at 1440 and 1280 (3 columns and 56 px figures kept; tighter padding, smaller alert rows, shorter "On pace" line).
+- **F2 KPI tiles:** one fixed grid in all 5 tiles: title row, value (left) + 72 px sparkline (right edge, same baseline), one sub-line, one delta line. All tiles 165 px high at 1440 and 1280. Copy shortened ("1 fewer · worse"); the full sentence and "vs yesterday" are in each tile's tooltip (title attribute). The three progress bars inside KPI tiles were removed so every tile has the same rows (the number and sparkline carry the same information).
+- **F3:** subgrid row forcing removed; subtitles are one line ("Last 30 days · follows City, Zone, Merchandiser") at 1440 and wrap equally in both cards only below 1366 px.
+- **Legends:** Daily is 3 items (Visits done, Below target, Friday), with "Daily plan" and "Today 38" labelled directly on the chart. Monthly is 3 items on one line (Visits done, December so far, Projected finish) with "Plan" labelled on the chart. The monthly plan value 2.1k is no longer printed (it is in the tooltip and table); it collided with the November label.
+- **F5:** empty state, cards shrink to content (318 px high now; QA measured about 150 px of dead space before) with a centred message. Items 5 and 10 above and open question 1 describe v2 before this round; this changelog supersedes them.
+- **F6:** SKILLS-APPLIED.md header explains verdicts instead of scores, and that the tabular-figures check was visual.
+- **F7:** every screenshot re-shot from this final build at DPR 2, including close-ups, tooltips, table view, both focus rings, rows12 sticky header and `before-after-1440.png` (v1 left, v2 right).
+- **F4:** no action, no interactive element was added to the hero.
+- Check: `fontcheck.json` 0 violations in 12 views (also asserts KPI title lines, equal tile heights, no overflow, TV page height 1080). Mobile (under 900 px) lets the KPI sub-line and delta wrap instead of truncating.
+
+## What did not change
+All v1 elements, copy, data, sorting, search, view-as-table, tooltips, keyboard chart reader, Arabic RTL, and the illustrative-data label.
+
+## Checks run (after the last edit)
+- `fontcheck.json`: 0 violations at 1440, 1280, 768, 390, TV 1920, Arabic 1440 and 390, loading, empty, error, `rows=12`, `dev=1`. Scans every text node and SVG text (effective px), uppercase, letter-spacing, box-shadow, filter, backdrop-filter, Lucide icon size (20 px or more), map label overlaps, horizontal scroll. Min text is 14 px.
+- `contrast.json`: computed WCAG ratio for every text node in 12 views (lowest 5.72:1, 0 failures) plus the focus ring, hero bars, status stripes, pills and chart marks (all pass).
+- Keyboard: Tab order reached filters, KPI cards and table rows with the wine ring visible (pressed real Tab keys). Sorting, view-as-table, tooltips (pointer and keyboard) work.
+- No CDN: the only URLs in `index.html` are the SVG namespace. Fonts and icons are local.
+
+## Open questions
+1. **Hero vs card duplication.** The hero repeats 38 of 79 and 325 of 2,133 that the Daily and Monthly cards also show. I kept both because the brief keeps those cards. Alternative: drop the headline row inside the cards and let the hero own the numbers (saves about 110 px on desktop; TV already does this).
+2. **"Needs attention" rule.** Today it counts merchandisers who are idle 30+ min or not checked in. Should missed visits or low poster counts also count? Needs an ops decision.
+3. **Hero follows today and December, not the Period filter**, same as the Daily and Monthly cards. If leadership wants the hero to follow the period, say so.
+4. **Partial-failure state** (some widgets load, one fails) is not designed in v1 or v2. Intent `fortify` flags it as the most overlooked state. Needs a decision on per-widget retry.
+5. **Hero height** is about 326 px at 1440, a third of the first screen. If the client wants more of the map above the fold, the "Today at a glance" title row and the bar captions can go.
+
+## Not verified
+- Real device TV (only a 1920 x 1080 viewport).
+- Screen readers (VoiceOver, NVDA); only the semantics were reviewed.
+- Reduced-motion was checked in CSS, not by toggling the OS setting.
+- A row sitting exactly under the sticky table header while tabbing.
+- Tabular-figure glyph widths were checked by eye, not measured.
+- Chrome only; Safari subgrid support (16+) assumed.
+
+---
+
+# Below: v1 README (kept for reference; paths and text describe v1)
+
 
 Petromin Super Stars leadership dashboard: audit of the current screen (`AUDIT.md`) and a redesigned, clickable mock with two new cards, **Daily visits** and **Monthly visits**.
 
@@ -139,3 +201,6 @@ Backup: `index.pre-qa-fixes.bak.html` (built page) and `src.pre-qa-fixes.bak.htm
 - Nits: no double space in pin labels; "36 min" and "4 h 11 min" everywhere; empty-state KPI tiles aligned (they were offset by two-line titles).
 - Review notes: KPI titles shortened to one line (Shift start, Missed visits, Time per shop, Posters (2+)), detail moved to the sub-line; one line at 1440 and 1280 (still two lines at 390, where tiles are about 165px wide); Daily x axis labels today's bar "Today" (ticks now count back from today); Monthly legend, subtitle and tooltip say the number is visits done.
 - Brand yellow: no gold icon sits on a dark wine surface in this dashboard; the only gold on dark is the logo star (#e6b103). No f6cf45 / 5a4308 / olive variants found. `--gold-hover` #f0c21f is only the gold button hover fill. Light surfaces keep #7a5600 on #fcefc7.
+
+## Changelog: final touch before deploy
+- Daily chart: the "Today 38" label moved from above the bar (it crossed the plan line and neighbouring bars) onto the date axis, end-aligned to the today bar; a date tick closer than 90px (150px on TV) to it is skipped. Checked at 1440, 1280, 390, TV 1920, EN and AR: label inside the chart, no text overlap, no text under 14px.
