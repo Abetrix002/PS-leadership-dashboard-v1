@@ -305,6 +305,38 @@ table.mt{width:100%;border-collapse:separate;border-spacing:0}
 .btn,.seg button,.kpi,.mt tbody tr,.mt th button,a{touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
+
+/* ===== missions ===== */
+.ms{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;align-items:start}
+.ms[hidden]{display:none}
+.msh{background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;align-content:start}
+.msh .lab{display:flex;gap:8px;align-items:center;color:var(--ink-2);font-weight:500}
+.msh .big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.msh .head{margin:0}
+.tvsum{display:none}
+.msbar svg{display:block;width:100%;height:12px;border-radius:99px;background:#fff;border:1px solid #b9aaaa}
+.msh .msbar svg{height:16px}
+.mcnt{display:grid;gap:6px}
+.mc{display:flex;align-items:center;gap:8px;min-height:32px;font-weight:500}
+.mc b{margin-inline-start:auto;font-size:var(--t-head);font-weight:600}
+.mc.c-d{color:var(--ok)}.mc.c-s{color:var(--warn)}.mc.c-n{color:var(--bad)}
+.msweak{display:flex;gap:10px;align-items:flex-start;background:var(--warn-t);color:#5c4000;border-radius:10px;padding:10px 12px;font-weight:500}
+.mrows{list-style:none;padding:0;display:grid}
+.mrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.mrow:first-child{padding-top:0}.mrow:last-child{border-bottom:0;padding-bottom:0}
+.mic{width:44px;height:44px;border-radius:12px;background:var(--wine-dark);color:var(--gold);display:grid;place-items:center}
+.mr1{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;font-weight:600}
+.mr1 .mn{white-space:nowrap}.mr1 .mn span{color:var(--ink-2);font-weight:500}
+.mr2{color:var(--ink-2);font-size:var(--t-meta);margin-top:6px;display:flex;flex-wrap:wrap;gap:2px 16px}
+.mr2 .rs{color:var(--ink)}
+.msnote{margin-top:16px}
+.mtot td{font-weight:600;background:var(--sand)}
+.mcell .msbar svg{height:8px;margin-top:6px}
+.mcell{min-width:150px}
+@media (min-width:901px){.mt td{padding:12px 8px}.mt th button{padding:0 8px;gap:4px}.mcell,.vb{min-width:110px}.mt .go{width:28px}}
+.mcell .t{display:flex;justify-content:space-between;gap:8px;font-weight:600;white-space:nowrap}
+.mcell .t span{color:var(--ink-2);font-weight:400;font-size:var(--t-meta)}
+
 /* TV */
 .tv .hero{padding:12px 24px 16px}.tv .hero-top,.tv .hn2,.tv .hbar{display:none}.tv .hp{gap:4px;padding:0 24px}.tv .hv{font-size:var(--t-hero);gap:12px}.tv .hl{font-size:var(--t-body)}
 .tv .hero .pillp{min-height:40px;font-size:var(--t-meta)}.tv .alist{display:flex;flex-wrap:wrap;gap:8px 16px}.tv .alist li{min-height:0;gap:8px}
@@ -337,7 +369,26 @@ table.mt{width:100%;border-collapse:separate;border-spacing:0}
 .tv .pin .lb{min-height:46px}
 .tv .vb{min-width:180px}
 
+/* TV: missions compact */
+.tv .ms{grid-template-columns:minmax(0,1fr);gap:6px}
+.tv .msh{padding:0;border:0;background:none;gap:4px}
+.tv .msh .lab,.tv .msweak,.tv .mr2,.tv .msnote{display:none}
+.tv .msh .head{display:none!important}
+.tv .tvsum{display:inline-block;font-size:var(--t-val);font-weight:700;line-height:1;white-space:nowrap}
+.tv .msh .msbar svg{height:12px}
+.tv .mcnt{display:flex;gap:6px 18px;flex-wrap:wrap}
+.tv .mc{min-height:26px;gap:6px}.tv .mc b{font-size:var(--t-body);margin-inline-start:0}
+.tv .mrow{grid-template-columns:28px minmax(0,1fr);gap:10px;padding:3px 0;align-items:center}
+.tv .mic{width:28px;height:28px;border-radius:8px}.tv .mrow{grid-template-columns:28px minmax(0,1fr);padding:1px 0}.tv .mnm,.tv .mn{line-height:1.2}.tv .mc{min-height:22px}.tv .msh{gap:2px}
+.tv .mbody{display:grid;grid-template-columns:minmax(0,1fr) 96px auto;column-gap:10px;align-items:center}
+.tv .mr1{display:contents}.tv .mr1 .mnm{order:1;font-weight:500}.tv .mbody .msbar{order:2}.tv .mr1 .mn{order:3;text-align:end}
+.tv .mrow .msbar svg{height:10px}
+.tv .mr1 .mn span{display:none}
+.tv .state{padding:12px}
+.tv .sec{margin-top:7px}.tv .tv3{margin-top:7px}
+
 @media (max-width:1100px){
+  .ms{grid-template-columns:minmax(0,1fr);gap:20px}
   .hero{grid-template-columns:minmax(0,1fr)}.hp{border-inline-start:0;padding:16px 0 0;margin-top:16px;border-top:1px solid var(--wine-2)}.hero-top+.hp{border-top:0;margin-top:0;padding-top:0}
   .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
   .two,.live-row{grid-template-columns:minmax(0,1fr)}
@@ -350,7 +401,7 @@ table.mt{width:100%;border-collapse:separate;border-spacing:0}
   .mt tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;padding:16px;border-bottom:1px solid var(--line-2)}
   .mt tbody tr:last-child{border-bottom:0}
   .mt td{display:block;padding:0;border:0}
-  .mt td.c-who,.mt td.c-status,.mt td.c-vis{grid-column:1/-1}
+  .mt td.c-who,.mt td.c-status,.mt td.c-vis,.mt td.c-mis{grid-column:1/-1}
   .mt td[data-l]::before{content:attr(data-l);display:block;color:var(--ink-2);font-size:var(--t-meta)}
   .mt td.c-who::before,.mt td.c-status::before,.mt td.c-vis::before{display:none}
   .mt td.go{display:none}
@@ -376,6 +427,8 @@ table.mt{width:100%;border-collapse:separate;border-spacing:0}
   .kpi{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "val" "note" "dl"}.kpi .note{white-space:normal}
   .kpi .top span:last-child{padding-inline-end:0}
   .h{flex-wrap:wrap}.h .grow{flex:1 1 180px}.h .btn{flex:1 1 100%}
+  .mrow{grid-template-columns:minmax(0,1fr);gap:8px}.mic{width:40px;height:40px}.mr1{flex-wrap:wrap}
+  .mrow{position:relative;padding-inline-start:0}
 }
 </style>
 </head>
@@ -439,6 +492,35 @@ const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
 const kMult=()=>{if(FIL.period==='week')return 2.6;if(FIL.period==='month')return 5.4;if(FIL.period==='year')return 62;if(FIL.period==='custom'){const d=Math.max(1,Math.round((new Date(FIL.to)-new Date(FIL.from))/864e5)+1);return Math.max(1,d*.9)}return 1};
 const mmss=min=>{const h=Math.floor(min/60),m=Math.round(min%60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
 const toMin=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
+
+
+/* ---------- missions (illustrative; open question for the client) ---------- */
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const MIS=[
+ {id:'checkin',ic:'map-pin',nm:L('Check in at the shop','تسجيل الحضور في المتجر'),sh:L('Check in at the shop','تسجيل الحضور في المتجر'),rs:L('GPS unavailable','تعذّر تحديد الموقع')},
+ {id:'shelf',ic:'camera',nm:L('Shelf photo','صورة الرف'),sh:L('Shelf photo','صورة الرف'),rs:L('shop too busy','المتجر مزدحم')},
+ {id:'posters',ic:'image',nm:L('Put up posters','تعليق الملصقات'),sh:L('Put up posters','تعليق الملصقات'),rs:L('no wall space','لا توجد مساحة على الجدار')},
+ {id:'stock',ic:'package',nm:L('Stock count','جرد المخزون'),sh:L('Stock count','جرد المخزون'),rs:L('manager not available','المدير غير متاح')},
+ {id:'brief',ic:'message-square',nm:L('Programme briefing','شرح البرنامج'),sh:L('Programme briefing','شرح البرنامج'),rs:L('owner not present','المالك غير موجود')}];
+/* per merchandiser, today: [done, skipped]; not done = visits - done - skipped. Posters come from the Posters (2+) data (pw = 2+, p0 = none -> skipped). */
+const MSD={fahd:{checkin:[14,0],shelf:[13,1],stock:[12,2],brief:[9,5]},firas:{checkin:[3,0],shelf:[3,0],stock:[2,1],brief:[1,2]},abdullah:{},rayan:{checkin:[19,1],shelf:[18,2],stock:[16,3],brief:[11,7]}};
+const MSF={checkin:[.95,.03],shelf:[.88,.06],stock:[.8,.12],brief:[.55,.35]};
+function msOf(m,k){
+  const v0=m.done, vis=Math.round(v0*k), t=MSD[m.id], mis={};let D=0,S=0,N=0;
+  MIS.forEach(x=>{let d0,s0;
+    if(x.id==='posters'){d0=m.pw;s0=m.p0}
+    else if(t){[d0,s0]=t[x.id]||[0,0]}
+    else{const f=MSF[x.id];d0=Math.round(v0*f[0]);s0=Math.round(v0*f[1])}
+    const d=Math.min(vis,Math.round(d0*k)), s=Math.min(vis-d,Math.round(s0*k)), n=vis-d-s;
+    mis[x.id]={d,s,n};D+=d;S+=s;N+=n});
+  return {vis,req:vis*MIS.length,done:D,skip:S,not:N,mis};
+}
+/* stacked bar: done (green) | skipped (gold, outlined) | not done (red); drawn as inline SVG, 0-100 units */
+function msBar(a,req,label,idn){
+  if(!req)return `<div class="msbar"><svg viewBox="0 0 100 12" preserveAspectRatio="none" role="img" aria-label="${esc(label)}"></svg></div>`;
+  const w=v=>v/req*100;let x=0,g='';
+  [[a.d,'#0b6b3a','#0b6b3a'],[a.s,'#e6b103','#7a5600'],[a.n,'#a7162b','#a7162b']].forEach(([v,f,st])=>{if(!v)return;g+=`<rect x="${x}" y="0" width="${w(v)}" height="12" fill="${f}" stroke="${st}" stroke-width="1" vector-effect="non-scaling-stroke"/>`;x+=w(v)});
+  return `<div class="msbar"><svg viewBox="0 0 100 12" preserveAspectRatio="none" role="img" aria-label="${esc(label)}">${g}</svg></div>`}
 
 /* ---------- helpers ---------- */
 function toast(t){const e=q('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
@@ -623,6 +705,31 @@ function monthlyCard(d){
    <div class="chart" id="cm" tabindex="0" role="group" aria-label="${esc(sumTxt)} ${L('Use left and right arrow keys to read each month.','استخدم أسهم اليمين واليسار لقراءة كل شهر.')}"></div>
    <div class="vwrap" id="tm" hidden tabindex="0"><table class="dt"><caption class="sr">${L('Monthly visits 2026','الزيارات الشهرية 2026')}</caption><thead><tr><th scope="col">${L('Month','الشهر')}</th><th scope="col">${L('Done','المنجز')}</th><th scope="col">${L('Plan','الخطة')}</th><th scope="col">${L('% of plan','% من الخطة')}</th></tr></thead><tbody>${[...d.months].reverse().map(x=>`<tr><td>${fd(x.d,{month:'long'})}${x.cur?' · '+L('so far','حتى الآن'):''}</td><td><bdi>${nf(x.v)}</bdi></td><td><bdi>${nf(x.plan)}</bdi></td><td>${Math.round(x.v/x.plan*100)}%</td></tr>`).join('')}</tbody></table></div>
    <div class="foot"><div><span>${L('Vs same point last month','مقارنة بنفس النقطة الشهر الماضي')}</span><b><bdi>${nf(d.doneSum)}</bdi> <small>${L('vs','مقابل')} <bdi>${nf(d.nov15)}</bdi> <bdi dir="ltr">(1–5)</bdi></small></b></div><div><span>${L('Per working day','لكل يوم عمل')}</span><b><bdi>${d.pwd.toFixed(1)}</bdi> <small>${L('vs','مقابل')} <bdi>${d.nov15pwd.toFixed(1)}</bdi></small></b></div><div><span>${L('Working days left','أيام العمل المتبقية')}</span><b><bdi>${dec.wd-d.doneDays-1}</bdi> <small>${L('after today','بعد اليوم')}</small></b></div></div>`}</article>`}
+
+function missionsCard(d,mode){
+  const k=kMult(), per=d.s.map(m=>msOf(m,k));
+  const rows=MIS.map(x=>{const a={x,req:0,d:0,s:0,n:0};per.forEach(p=>{a.req+=p.vis;a.d+=p.mis[x.id].d;a.s+=p.mis[x.id].s;a.n+=p.mis[x.id].n});return a});
+  const T={req:sum(rows,'req'),d:sum(rows,'d'),s:sum(rows,'s'),n:sum(rows,'n')};
+  const vis=sum(per,'vis'), pct=T.req?Math.round(T.d/T.req*100):0;
+  const head=(btn)=>`<div class="h"><span class="tile t-wine">${ic('clipboard-check',ICS+2)}</span><div class="grow"><h2 id="msh">${L('Missions','المهام')}</h2><p class="sub">${PERL[FIL.period]} · ${L('follows Period, City, Zone, Merchandiser','يتبع الفترة والمدينة والمنطقة والمسوّق')}</p></div>${btn?`<span class="tvsum"><bdi>${nf(T.d)}</bdi> ${L('of','من')} <bdi>${nf(T.req)}</bdi> · <bdi>${pct}%</bdi></span>`:''}${btn?`<button class="btn" data-mt aria-pressed="false">${ic('table',20)}<span>${L('View as table','عرض كجدول')}</span></button>`:''}</div>`;
+  const wrap=b=>`<article class="card" id="missions" aria-labelledby="msh">${b}</article>`;
+  if(mode==='error')return wrap(head(false)+`<div class="state">${ic('triangle-alert',32)}<h3>${L('Missions could not be loaded','تعذّر تحميل المهام')}</h3><p>${L('Check the connection and try again.','تحقق من الاتصال وحاول مجددًا.')}</p><button class="btn gold" id="retry3">${ic('refresh-cw',20)}${L('Try again','حاول مرة أخرى')}</button></div>`);
+  if(mode==='empty'||!T.req)return wrap(head(false)+`<div class="state">${ic('clipboard-check',32)}<h3>${mode==='empty'?L('No missions to show yet','لا توجد مهام لعرضها بعد'):L('No missions are due for this selection','لا توجد مهام مستحقة لهذا الاختيار')}</h3><p>${L('Missions appear once a merchandiser completes a shop visit. Check the zone or merchandiser filter.','تظهر المهام بعد أن يُكمل المسوّق زيارة متجر. تحقق من المنطقة أو المسوّق.')}</p><button class="btn" id="reset3">${L('Reset filters','إعادة ضبط')}</button></div>`);
+  const lab=(a,r)=>RTL?`${a.d} من ${r} مهمة منجزة (${r?Math.round(a.d/r*100):0}%)، ${a.s} متخطاة، ${a.n} غير منجزة`:`${a.d} of ${r} done (${r?Math.round(a.d/r*100):0}%), ${a.s} skipped, ${a.n} not done`;
+  const weak=[...rows].sort((a,b)=>b.s-a.s)[0];
+  const sentence=T.s?L(`<b>${weak.x.sh}</b> is skipped most: ${weak.x.rs} (<bdi>${weak.s}</bdi> of <bdi>${weak.req}</bdi>).`,`<b>${weak.x.sh}</b> هي الأكثر تخطيًا: ${weak.x.rs} (<bdi>${weak.s}</bdi> من <bdi>${weak.req}</bdi>).`):L('No missions were skipped.','لم يتم تخطي أي مهمة.');
+  const left=`<div class="msh"><div class="lab">${ic('list-checks',ICS)}<span>${L('Missions completed','المهام المنجزة')}</span></div>
+    <div class="head"><div class="big"><bdi>${nf(T.d)}</bdi><small>${RTL?'من <bdi>'+nf(T.req)+'</bdi>':'of '+nf(T.req)}</small></div><span class="pillp ${pct>=80?'p-ok':'p-warn'}">${ic(pct>=80?'circle-check':'clock',20)}<bdi>${pct}%</bdi></span></div>
+    ${msBar({d:T.d,s:T.s,n:T.n},T.req,L('Missions: ','المهام: ')+lab(T,T.req))}
+    <div class="mcnt"><div class="mc c-d">${ic('circle-check',ICS)}<span>${L('Done','منجزة')}</span><b><bdi>${nf(T.d)}</bdi></b></div><div class="mc c-s">${ic('circle-minus',ICS)}<span>${L('Skipped','متخطاة')}</span><b><bdi>${nf(T.s)}</bdi></b></div><div class="mc c-n">${ic('circle-x',ICS)}<span>${L('Not done','غير منجزة')}</span><b><bdi>${nf(T.n)}</bdi></b></div></div>
+    <p class="msweak">${ic('triangle-alert',20)}<span>${sentence}</span></p>
+    <p class="hn2" style="color:var(--ink-2);font-size:var(--t-meta)">${L(`${nf(vis)} visits done × ${MIS.length} missions`,`<bdi>${nf(vis)}</bdi> زيارة منجزة × ${MIS.length} مهام`)}</p></div>`;
+  const list=`<ul class="mrows" aria-label="${L('Missions by type','المهام حسب النوع')}">${rows.map(r=>{const p=r.req?Math.round(r.d/r.req*100):0;return `<li class="mrow"><span class="mic">${ic(r.x.ic,TV?20:22)}</span><div class="mbody"><div class="mr1"><b class="mnm">${TV?r.x.sh:r.x.nm}</b><span class="mn">${fr(r.d,r.req)} <span>· <bdi>${p}%</bdi></span></span></div>${msBar(r,r.req,(TV?r.x.sh:r.x.nm)+': '+lab(r,r.req))}<div class="mr2"><span>${L('Skipped','متخطاة')} <bdi>${r.s}</bdi></span><span>${L('Not done','غير منجزة')} <bdi>${r.n}</bdi></span><span class="rs">${r.s?L('Top skip reason: ','أكثر سبب للتخطي: ')+r.x.rs:L('No skips','لا تخطي')}</span></div></div></li>`}).join('')}</ul>`;
+  const tbl=`<div class="vwrap" id="mst" hidden tabindex="0"><table class="dt"><caption class="sr">${L('Missions by type','المهام حسب النوع')}</caption><thead><tr><th scope="col">${L('Mission','المهمة')}</th><th scope="col">${L('Required','المطلوبة')}</th><th scope="col">${L('Done','منجزة')}</th><th scope="col">${L('Skipped','متخطاة')}</th><th scope="col">${L('Not done','غير منجزة')}</th><th scope="col">${L('Done %','نسبة الإنجاز')}</th><th scope="col">${L('Top skip reason','أكثر سبب للتخطي')}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.x.nm}</td><td><bdi>${r.req}</bdi></td><td><bdi>${r.d}</bdi></td><td><bdi>${r.s}</bdi></td><td><bdi>${r.n}</bdi></td><td><bdi>${r.req?Math.round(r.d/r.req*100):0}%</bdi></td><td>${r.s?cap(r.x.rs):'—'}</td></tr>`).join('')}<tr class="mtot"><td>${L('All missions','كل المهام')}</td><td><bdi>${T.req}</bdi></td><td><bdi>${T.d}</bdi></td><td><bdi>${T.s}</bdi></td><td><bdi>${T.n}</bdi></td><td><bdi>${pct}%</bdi></td><td></td></tr></tbody></table></div>`;
+  const pr=rows.find(r=>r.x.id==='posters'), pn=Math.round(sum(d.s,'pn')*k), unrec=Math.max(0,pr.req-pn);
+  const note=unrec?`<p class="tnote msnote">${ic('image',20)}<span>${L(`Posters: the same shops with 2+ posters as the Posters (2+) card. This card counts all ${pr.req} visits, so the ${unrec} without a poster count show as not done.`,`الملصقات: نفس المتاجر ذات الملصقين فأكثر في بطاقة «ملصقات (2+)». تحتسب هذه البطاقة كل الزيارات (<bdi>${pr.req}</bdi>)، لذا تظهر <bdi>${unrec}</bdi> بلا إحصاء ملصقات كغير منجزة.`)}</span></p>`:'';
+  return wrap(head(true)+`<div class="ms" id="msv">${left}${list}</div>${tbl}${note}`);
+}
 function emptyBox(t,s){return `<div class="state">${ic('calendar',32)}<h3>${t}</h3><p>${s}</p><button class="btn" id="reset2">${L('Reset filters','إعادة ضبط')}</button></div>`}
 
 function mapSvg(){return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -658,11 +765,11 @@ function liveRow(d){
    <ul class="rn" id="rn">${rows}</ul></article>`;
   return TV?mapCard:`<section class="sec live-row" aria-label="${L('Live operations','العمليات المباشرة')}">${mapCard}${rightCard}</section>`}
 
-const COLS=[['name',L('Merchandiser','المسوّق')],['status',L('Status','الحالة')],['visits',L('Visits','الزيارات')],['shift',L('Shift','الدوام')],['avg',L('Time per shop','الوقت لكل متجر')],['posters',L('Posters','الملصقات')],['km',L('Distance','المسافة')]];
+const COLS=[['name',L('Merchandiser','المسوّق')],['status',L('Status','الحالة')],['visits',L('Visits','الزيارات')],['missions',L('Missions','المهام')],['shift',L('Shift','الدوام')],['avg',L('Time per shop','الوقت لكل متجر')],['posters',L('Posters','الملصقات')],['km',L('Distance','المسافة')]];
 function tableCard(d){
   const k=kMult();const allRows=ROWS===12?[...d.s,...MX.filter(m=>(FIL.zone==='all'||m.zone===FIL.zone)&&FIL.m==='all')]:d.s;
-  let rows=allRows.map(m=>({m,plan:Math.round(m.plan*k),done:Math.round(m.done*k),missed:Math.round(m.missed*k)}));
-  const key={name:r=>mName(r.m),status:r=>['idle','notin','atshop','moving','out'].indexOf(r.m.st),visits:r=>r.plan?r.done/r.plan:0,shift:r=>r.m.cin?toMin(r.m.cin):9999,avg:r=>r.m.avg||0,posters:r=>r.m.pn?r.m.pw/r.m.pn:0,km:r=>r.m.km}[FIL.sort];
+  let rows=allRows.map(m=>({m,plan:Math.round(m.plan*k),done:Math.round(m.done*k),missed:Math.round(m.missed*k),ms:msOf(m,k)}));
+  const key={name:r=>mName(r.m),status:r=>['idle','notin','atshop','moving','out'].indexOf(r.m.st),visits:r=>r.plan?r.done/r.plan:0,missions:r=>r.ms.req?r.ms.done/r.ms.req:-1,shift:r=>r.m.cin?toMin(r.m.cin):9999,avg:r=>r.m.avg||0,posters:r=>r.m.pn?r.m.pw/r.m.pn:0,km:r=>r.m.km}[FIL.sort];
   rows.sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*FIL.dir});
   if(FIL.q)rows=rows.filter(r=>mName(r.m).toLowerCase().includes(FIL.q.toLowerCase()));
   const body=STATE==='empty'?'':rows.map(r=>{const m=r.m,pct=r.plan?r.done/r.plan*100:0;
@@ -671,12 +778,13 @@ function tableCard(d){
    <td class="c-who"><div class="who"><b class="nm">${esc(mName(m))}</b><span>${ZONES[m.zone][0]}</span>${m.share?`<span>${m.share}</span>`:''}</div></td>
    <td class="c-status">${pillS(m.st,m.stText)}<span class="sub">${m.shopCode?L(`Last ${m.shopCode} · left ${m.left}`,`آخر ${m.shopCode} · غادر ${m.left}`):L('No check-in yet','لا تسجيل حضور بعد')}</span></td>
    <td class="c-vis"><div class="vb"><div class="t">${fr(r.done,r.plan)}<span>${r.missed?L(`${r.missed} missed`,`<bdi>${r.missed}</bdi> فائتة`):'<bdi>'+Math.round(pct)+'%</bdi>'}</span></div><div class="bar" role="img" aria-label="${Math.round(pct)}% ${L('of plan, target 90%','من الخطة، الهدف 90%')}"><i class="${fill}" style="width:${Math.min(100,pct)}%"></i><b class="mk" style="inset-inline-start:90%"></b></div></div></td>
+   <td class="c-mis" data-l="${L('Missions','المهام')}">${r.ms.req?`<div class="mcell"><div class="t">${fr(r.ms.done,r.ms.req)}<span><bdi>${Math.round(r.ms.done/r.ms.req*100)}%</bdi></span></div>${msBar({d:r.ms.done,s:r.ms.skip,n:r.ms.not},r.ms.req,mName(m)+': '+L(`${r.ms.done} of ${r.ms.req} missions done, ${r.ms.skip} skipped, ${r.ms.not} not done`,`${r.ms.done} من ${r.ms.req} مهمة منجزة، ${r.ms.skip} متخطاة، ${r.ms.not} غير منجزة`))}</div>`:'—'}</td>
    <td class="num" data-l="${L('Shift','الدوام')}">${m.cin?`<bdi dir="ltr">${m.cin} – ${m.cout||L('now','الآن')}</bdi><span class="sub">${m.hours}</span>`:'—'}</td>
    <td class="num col-x" data-l="${L('Time per shop','الوقت لكل متجر')}">${m.avg?`<bdi>${m.avg}</bdi> `+L('min','د'):'—'}</td>
    <td class="num" data-l="${L('Posters','الملصقات')}">${m.pn?`${fr(m.pw,m.pn)}<span class="sub" ${m.p0>2?'style="color:var(--bad);font-weight:600"':''}>${L(`${m.p0} with none`,`<bdi>${m.p0}</bdi> بدون`)}</span>`:'—'}</td>
    <td class="num col-x" data-l="${L('Distance','المسافة')}">${m.km?`<bdi>${m.km}</bdi> `+L('km','كم'):'—'}</td>
    <td class="go flip">${ic('chevron-right',20)}</td></tr>`}).join('');
-  const th=COLS.map(([c,t],i)=>`<th scope="col" ${FIL.sort===c?`aria-sort="${FIL.dir>0?'ascending':'descending'}"`:''} class="${[4,6].includes(i)?'col-x':''}"><button data-sort="${c}">${t}${ic(FIL.sort===c?(FIL.dir>0?'arrow-up':'arrow-down'):'chevrons-up-down',20)}</button></th>`).join('');
+  const th=COLS.map(([c,t],i)=>`<th scope="col" ${FIL.sort===c?`aria-sort="${FIL.dir>0?'ascending':'descending'}"`:''} class="${[5,7].includes(i)?'col-x':''}"><button data-sort="${c}">${t}${ic(FIL.sort===c?(FIL.dir>0?'arrow-up':'arrow-down'):'chevrons-up-down',20)}</button></th>`).join('');
   return `<section class="sec card" aria-labelledby="th2"><div class="h"><span class="tile t-wine">${ic('list-checks',ICS+2)}</span><div class="grow"><h2 id="th2">${L('By merchandiser','حسب المسوّق')}</h2><p class="sub">${L(`${PERL[FIL.period]} · select a row for the merchandiser's detail page`,`${PERL[FIL.period]} · اختر صفًا لعرض تفاصيل المسوّق`)}</p></div></div>
   <div class="tools"><label class="srch"><span class="sr">${L('Search merchandiser','ابحث عن مسوّق')}</span>${ic('search',20)}<input id="tq" type="search" value="${esc(FIL.q)}" placeholder="${L('Search merchandiser','ابحث عن مسوّق')}"></label>
    <label class="sel sortsel"><span class="sr">${L('Sort by','ترتيب حسب')}</span><select id="sortsel">${COLS.map(([c,t])=>`<option value="${c}" ${FIL.sort===c?'selected':''}>${L('Sort: ','ترتيب: ')}${t}</option>`).join('')}</select>${ic('chevron-down',20)}</label>
@@ -689,6 +797,7 @@ function skeleton(){const b=(h,w='100%',c='')=>`<span class="sk ${c}" style="hei
   return `<div class="sec hero" aria-busy="true"><div class="hero-top">${hb(22,'260px')}</div>${[1,2,3].map(()=>`<div class="hp">${hb(20,'120px')}${hb(56,'160px')}${hb(32,'140px')}${hb(10,'100%')}</div>`).join('')}</div>
   <div class="sec kpis" aria-busy="true">${[1,2,3,4,5].map(()=>`<div class="kpi">${b(40,'70%')}${b(36,'50%')}${b(10)}${b(18,'80%')}</div>`).join('')}</div>
   <div class="sec two">${[1,2].map(()=>`<div class="card" style="display:grid;gap:14px">${b(28,'40%')}${b(56,'35%')}${b(10)}${b(220)}${b(40)}</div>`).join('')}</div>
+  <div class="sec card" style="display:grid;gap:14px">${b(28,'30%')}<div style="display:grid;grid-template-columns:4fr 8fr;gap:24px">${b(260)}<div style="display:grid;gap:12px">${b(44)}${b(44)}${b(44)}${b(44)}${b(44)}</div></div></div>
   <div class="sec live-row"><div class="card">${b(28,'30%')}<div style="height:12px"></div>${b(380)}</div><div class="card" style="display:grid;gap:14px">${b(28,'30%')}${b(44)}${b(80)}${b(80)}${b(80)}</div></div>
   <div class="sec card" style="display:grid;gap:14px">${b(28,'30%')}${b(48)}${b(60)}${b(60)}${b(60)}</div><p class="sr" role="status">${L('Loading dashboard','جارٍ تحميل اللوحة')}</p>`}
 
@@ -700,13 +809,13 @@ function render(){
   const d=derive();
   if(STATE==='error')h+=`<div class="banner" role="alert">${ic('triangle-alert',24)}<span>${L("Live data couldn't be loaded. Showing nothing rather than stale numbers.",'تعذّر تحميل البيانات المباشرة. لا نعرض أرقامًا قديمة.')}</span><button class="btn" id="retry">${ic('refresh-cw',20)}${L('Try again','حاول مرة أخرى')}</button></div>`;
   h+=filterBar();
-  if(STATE==='error'){h+=`<div class="sec card"><div class="state">${ic('triangle-alert',32)}<h3>${L('We could not reach the visits service','تعذّر الوصول إلى خدمة الزيارات')}</h3><p>${L('Check the connection and try again. Error code LD-503.','تحقق من الاتصال وحاول مجددًا. رمز الخطأ LD-503.')}</p><button class="btn gold" id="retry2">${ic('refresh-cw',20)}${L('Try again','حاول مرة أخرى')}</button></div></div>`;root.innerHTML=h;wire();return}
+  if(STATE==='error'){h+=`<div class="sec card"><div class="state">${ic('triangle-alert',32)}<h3>${L('We could not reach the visits service','تعذّر الوصول إلى خدمة الزيارات')}</h3><p>${L('Check the connection and try again. Error code LD-503.','تحقق من الاتصال وحاول مجددًا. رمز الخطأ LD-503.')}</p><button class="btn gold" id="retry2">${ic('refresh-cw',20)}${L('Try again','حاول مرة أخرى')}</button></div></div>`;h+=`<div class="sec">${missionsCard(d,'error')}</div>`;root.innerHTML=h;wire();return}
   if(STATE==='empty'){
     h+=`<section class="sec hero" aria-labelledby="hh"><div class="hero-top"><h2 id="hh">${L('Today and December at a glance','نظرة سريعة على اليوم وديسمبر')}</h2><span class="fixed">${L('Not affected by the period filter','لا تتأثر بعامل الفترة')}</span></div>${[['calendar',L('Visits today','زيارات اليوم')],['chart-column',L('December so far','ديسمبر حتى الآن')],['triangle-alert',L('Needs attention','يحتاج متابعة')]].map(([i,t])=>`<div class="hp"><div class="hl">${ic(i,ICS)}<span>${t}</span></div><div class="hv">—</div><p class="hn2">${L('No data yet','لا بيانات بعد')}</p></div>`).join('')}</section>`;
     h+=`<section class="sec kpis">${[['users',L('On duty now','على رأس العمل')],['clock',L('Shift start','بدء الدوام')],['triangle-alert',L('Missed visits','زيارات فائتة')],['timer',L('Time per shop','الوقت لكل متجر')],['image',L('Posters (2+)','ملصقات (2+)')]].map(([i,t])=>`<div class="kpi k-na"><div class="top"><span class="tile t-na">${ic(i,ICS+2)}</span><span>${t}</span></div><div class="val">—</div><div class="note">${L('No data yet','لا بيانات بعد')}</div></div>`).join('')}</section>`;
-    h+=`<div class="sec two">${dailyCard(d)}${monthlyCard(d)}</div><div class="sec card"><div class="state">${ic('map-pinned',32)}<h3>${L('Nobody is on shift','لا أحد على رأس العمل')}</h3><p>${L('The map and the merchandiser table fill in when the first check-in arrives.','تمتلئ الخريطة وجدول المسوّقين عند وصول أول تسجيل حضور.')}</p></div></div>`;
+    h+=`<div class="sec two">${dailyCard(d)}${monthlyCard(d)}</div><div class="sec">${missionsCard(d,'empty')}</div><div class="sec card"><div class="state">${ic('map-pinned',32)}<h3>${L('Nobody is on shift','لا أحد على رأس العمل')}</h3><p>${L('The map and the merchandiser table fill in when the first check-in arrives.','تمتلئ الخريطة وجدول المسوّقين عند وصول أول تسجيل حضور.')}</p></div></div>`;
     root.innerHTML=h;wire();return}
-  h+=heroBand(d)+kpiStrip(d)+(TV?`<div class="sec tv3">${dailyCard(d)}${monthlyCard(d)}${liveRow(d)}</div>`:`<div class="sec two">${dailyCard(d)}${monthlyCard(d)}</div>`+liveRow(d))+tableCard(d)+`<p class="demo">${L('Illustrative data','بيانات توضيحية')}</p>`;
+  h+=heroBand(d)+kpiStrip(d)+(TV?`<div class="sec tv3">${dailyCard(d)}${missionsCard(d)}${liveRow(d)}</div>`:`<div class="sec two">${dailyCard(d)}${monthlyCard(d)}</div><div class="sec">${missionsCard(d)}</div>`+liveRow(d))+tableCard(d)+`<p class="demo">${L('Illustrative data','بيانات توضيحية')}</p>`;
   root.innerHTML=h;wire();drawCharts(d);fitLabels();if(!window._fl){window._fl=1;addEventListener('resize',fitLabels)}
 }
 function drawCharts(d){
@@ -744,7 +853,7 @@ function wire(){
   on('#zone',e=>{FIL.zone=e.target.value;render();q('#zone')?.focus()});on('#mer',e=>{FIL.m=e.target.value;render();q('#mer')?.focus()});
   on('#from',e=>{FIL.from=e.target.value;render()});on('#to',e=>{FIL.to=e.target.value;render()});
   const reset=()=>{Object.assign(FIL,{period:'today',zone:'all',m:'all',q:''});render()};
-  ['#reset','#reset2'].forEach(s=>{const e=q(s);if(e)e.onclick=reset});
+  ['#reset','#reset2','#reset3'].forEach(s=>{const e=q(s);if(e)e.onclick=reset});
   qa('[data-rm]').forEach(b=>b.onclick=()=>{const k=b.dataset.rm;FIL[k]=k==='period'?'today':'all';render()});
   qa('[data-sort]').forEach(b=>b.onclick=()=>{const c=b.dataset.sort;if(FIL.sort===c)FIL.dir*=-1;else{FIL.sort=c;FIL.dir=1}render();q(`[data-sort="${c}"]`)?.focus()});
   const ss=q('#sortsel');if(ss)ss.onchange=e=>{FIL.sort=e.target.value;FIL.dir=1;render()};
@@ -753,7 +862,8 @@ function wire(){
   const rq=q('#rnq');if(rq)rq.oninput=e=>qa('#rn li').forEach(li=>li.hidden=!li.dataset.n.includes(e.target.value.toLowerCase()));
   qa('[data-tt]').forEach(b=>b.onclick=()=>{const id=b.dataset.tt==='daily'?['cd','td','legend']:['cm','tm'];const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
     q('#'+id[0]).hidden=on;q('#'+id[1]).hidden=!on;b.querySelector('span').textContent=on?L('View as chart','عرض كمخطط'):L('View as table','عرض كجدول');if(!on)window.dispatchEvent(new Event('resize'))});
-  ['#retry','#retry2'].forEach(s=>{const e=q(s);if(e)e.onclick=()=>{const u=new URLSearchParams(location.search);u.delete('state');location.search=u.toString()}});
+  ['#retry','#retry2','#retry3'].forEach(s=>{const e=q(s);if(e)e.onclick=()=>{const u=new URLSearchParams(location.search);u.delete('state');location.search=u.toString()}});
+  const mb=q('[data-mt]');if(mb)mb.onclick=()=>{const on=mb.getAttribute('aria-pressed')!=='true';mb.setAttribute('aria-pressed',on);q('#msv').hidden=on;q('#mst').hidden=!on;mb.querySelector('span').textContent=on?L('View as chart','عرض كمخطط'):L('View as table','عرض كجدول')};
   const rf=q('#refresh');if(rf)rf.onclick=()=>toast(L('Data refreshed 15:47','تم تحديث البيانات 15:47'));
 }
 if(DEV){const dv=q('#dev');dv.hidden=false;dv.innerHTML=['default','loading','empty','error'].map(s=>`<button aria-pressed="${s===STATE}" data-s="${s}">${s}</button>`).join('')+['en','ar'].map(s=>`<button aria-pressed="${s===LANG}" data-l="${s}">${s}</button>`).join('');
